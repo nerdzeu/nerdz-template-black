@@ -1,4 +1,4 @@
-Nerdz Black - Default NERDZ template. See COPYING for license.
+Nerdz Legacy (formerly Nerdz Black) - The original NERDZ template. See COPYING for license.
 
 FILES/DIRECTORY ORGANIZATION
 ==============================
