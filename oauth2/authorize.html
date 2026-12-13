@@ -18,7 +18,9 @@
             <input type="hidden" name="state" value="{$state_n}" />
             <input type="hidden" name="authorized" value="{$authorized_n}" />
             <input type="hidden" name="authorized_code" value="{$authorizedcode_n}" />
-            <input type="submit" value="OK">
+                {if="$codechallenge_n"}<input type="hidden" name="code_challenge" value="{$codechallenge_n}" />
+                <input type="hidden" name="code_challenge_method" value="{$codechallengemethod_n}" />{/if}
+            <a href="{$denyurl_n}">{$cancel}</a> <input type="submit" value="OK">
         </form>
     {/if}
 </div>
