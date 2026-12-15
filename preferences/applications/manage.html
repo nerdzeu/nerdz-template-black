@@ -39,7 +39,7 @@
         </td>
         <td>
             <br />
-            <input type="text" id="secret" name="secret" value="{$secret_n}" readonly />
+            {if="$public_b"}None: a public client, it must use PKCE{else}<input type="text" id="secret" name="secret" value="{$secret_n}" readonly />{/if}
         </td>
     </tr>
     <tr>

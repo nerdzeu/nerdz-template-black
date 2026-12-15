@@ -23,6 +23,13 @@
             </td>
         </tr>
         <tr>
+            <td style="vertical-align: top">Type:</td>
+            <td>
+                <label><input type="radio" name="client_type" value="confidential" checked /> <b>Server</b>: a confidential client, it gets a secret</label><br />
+                <label><input type="radio" name="client_type" value="public" /> <b>Mobile, desktop or browser app</b>: a public client, it has no secret and must use PKCE</label>
+            </td>
+        </tr>
+        <tr>
             <td>Scope</td>
             <td>
                 {loop="scopes_a"}
