@@ -201,6 +201,11 @@ $(document).ready(function() {
                 if (obj.status == "ok") {
                     $("#error").hide();
                     $("#done").html(obj.message);
+                    // pending: the account exists once the address is confirmed (the email)
+                    if (obj.pending) {
+                        $("#regfrm input[type=submit]").prop("disabled", true);
+                        return;
+                    }
                     setTimeout(function() {
                         window.location.reload();
                     }, 1500);
