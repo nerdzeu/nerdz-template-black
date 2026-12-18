@@ -1,5 +1,19 @@
 $(document).ready(function() {
     var loading = N.getLangData().LOADING;
+    // Tab from a message being written (post, comment, private message) goes to the button that
+    // sends it, not through the toolbar in between (preview, BBCode, language): Shift+Tab from
+    // the button still reaches it. A Tab that the autocompletion used to choose a suggestion
+    // (default prevented) is left alone.
+    $(document).on("keydown", "textarea[name=message]", function(e) {
+        if (e.which !== 9 || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.isDefaultPrevented()) {
+            return;
+        }
+        var submit = $(this).closest("form").find("input[type=submit], button[type=submit]").filter(":visible").first();
+        if (submit.length) {
+            e.preventDefault();
+            submit.trigger("focus");
+        }
+    });
     N.userTagDisplayTpl = '<li><img alt="${username_n}" class="gravatar-home" src="${gravatarurl_n}&amp;s=32" height="32" width="32"><div class="follow-list-container-home">${username_n}</div></li>';
     N.userTagInsertTpl = "[user]${username_n}[/user]";
     N.projectTagDisplayTpl = '<li><div class="follow-list-container-home">${name_n}</li>';
