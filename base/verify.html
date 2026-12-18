@@ -1,0 +1,21 @@
+<div id="main">
+    <br /><br />
+    <aside id="left_col">
+    <p>
+        {$verify_your_email}
+    </p>
+    </aside>
+    <article id="center_col">
+        <p>{$verifydescr_n}</p>
+        {if="$verifyid_n"}
+        <form id="verifyfrm">
+            <input type="hidden" name="id" value="{$verifyid_n}" />
+            <input type="hidden" name="tok" value="{$verifytoken_n}" />
+            <input type="submit" value="{$verify_confirm}" />
+        </form>
+        {/if}
+    </article>
+    <aside id="right_col">
+        <div class="error" id="error"></div>
+    </aside>
+</div>

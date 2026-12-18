@@ -39,6 +39,7 @@
             "lang": [ "PASSWORDS_DO_NOT_MATCH" ]
         } ],
         "share": "js/share.js",
+        "verify": "js/verify.js",
         "search": [ "js/search.js", {
             "lang": [ "ERROR" ]
         } ]
