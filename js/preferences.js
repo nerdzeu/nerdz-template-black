@@ -85,6 +85,7 @@ $(document).ready(function() {
         e.preventDefault();
         N.json.post("/pages/preferences/delete.html.json.php", {
             captcha: $("#frmdelcpt").val(),
+            current_password: $("#frmdelpwd").val(),
             motivation: $("#motivation").val()
         }, function(data) {
             if (data.status == "ok") {

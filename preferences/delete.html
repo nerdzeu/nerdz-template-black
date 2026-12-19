@@ -18,6 +18,14 @@
             </tr>
             <tr>
                 <td>
+                    {$current_password}:
+                    <div>
+                        <input type="password" name="current_password" id="frmdelpwd" autocomplete="current-password" aria-label="{$current_password}" />
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
                     {$motivation} ({$optional}): 
                     <textarea id="motivation" name="motivation" style="width: 100%; height: 60px"></textarea><br />
                     <div class="small">
