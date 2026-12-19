@@ -6,7 +6,7 @@ $(document).ready(function() {
         $("#res").html(loadtxt);
         var pattern = "div[id^='pm']";
         var mess = $("#conversation").find(pattern);
-        var last = null;
+        var last;
         var pmid = 0;
         if (mess.length) {
             last = mess.length > 1 ? mess.eq(mess.length - 2) : null;

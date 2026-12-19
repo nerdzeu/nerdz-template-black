@@ -35,10 +35,10 @@ $(document).ready(function() {
     } else {
         plist.html(N.getLangData().ERROR);
     }
-    plist.on("mouseenter focus", "div[id^='post']", function(e) {
+    plist.on("mouseenter focus", "div[id^='post']", function() {
         plist.data("type", /\.(\d+)$/i.test($(this).find("a.post_link").attr("href")) ? "profile" : "project");
     });
-    plist.on("mouseleave focusout", "div[id^='post']", function(e) {
+    plist.on("mouseleave focusout", "div[id^='post']", function() {
         plist.data("type", "search");
     });
     var manageScrollResponse = function(data) {

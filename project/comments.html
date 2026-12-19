@@ -35,10 +35,10 @@
               &nbsp;|&nbsp;              
               <span class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span>
               &nbsp;&nbsp;
-              <div class="nerdz_thumbs comment" data-refto="{$value.hcid_n}">
+              <span class="nerdz_thumbs comment" data-refto="{$value.hcid_n}">
                 <a class='vote up{if="$value.uthumb_n == 1"} voted{/if}'>&#9650;</a>&nbsp;&nbsp;
                 <a class='vote down{if="$value.uthumb_n ==-1"} voted{/if}'>&#9660;</a>&nbsp;&nbsp;
-              </div>
+              </span>
             </span>&nbsp;|&nbsp;
             {if="$value.canremove_b"}
                 <a class="delcomment" data-hcid="{$value.hcid_n}" data-refto="{$value.uid_n}">✗</a>

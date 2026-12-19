@@ -82,8 +82,8 @@ $(document).ready(function() {
     });
     $("iframe").attr("scrolling", "no");
     $("body").append($("<br />"));
-    if ($("#left_col").length && window.location.pathname == "/home.php" && typeof Nversion !== "undefined" && Nversion != "null") {
-        $("#left_col .title").eq(0).append(" <span class='small' style='font-weight: normal'><a href='https://github.com/nerdzeu/nerdz.eu/commit/" + Nversion + "' target='wowsoversion' style='color: #000 !important'>[" + Nversion + "]</a></span>");
+    if ($("#left_col").length && window.location.pathname == "/home.php" && typeof window.Nversion !== "undefined" && window.Nversion != "null") {
+        $("#left_col .title").eq(0).append(" <span class='small' style='font-weight: normal'><a href='https://github.com/nerdzeu/nerdz.eu/commit/" + window.Nversion + "' target='wowsoversion' style='color: #000 !important'>[" + window.Nversion + "]</a></span>");
     }
     var append_theme = "", _h = $("head");
     if (localStorage.getItem("has-dark-theme") == "yep") {
@@ -142,7 +142,7 @@ $(document).ready(function() {
         $("#footersearch").hide();
     }
     window.getParameterByName = function getParameterByName(name) {
-        name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+        name = name.replace(/[[]/, "\\[").replace(/[\]]/, "\\]");
         var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"), results = regex.exec(location.search);
         return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
     };
@@ -240,26 +240,26 @@ $(document).ready(function() {
     };
     window.interactiveRemoteFilter = function(type) {
         return function(query, callback) {
-            if (sessionStorage[interactiveStoreName]) {
-                var store = JSON.parse(sessionStorage[interactiveStoreName]);
+            if (sessionStorage[window.interactiveStoreName]) {
+                var store = JSON.parse(sessionStorage[window.interactiveStoreName]);
                 if (store[type][query]) {
                     callback(store[type][query]);
                     return;
                 }
             } else {
-                sessionStorage[interactiveStoreName] = JSON.stringify(interactiveEmptyStore);
+                sessionStorage[window.interactiveStoreName] = JSON.stringify(window.interactiveEmptyStore);
             }
             if (query.length < 2) {
-                callback(JSON.parse(sessionStorage[interactiveStoreName])[type][query]);
+                callback(JSON.parse(sessionStorage[window.interactiveStoreName])[type][query]);
                 return;
             }
             $.getJSON("/i/" + type + ".ajax.php", {
                 q: query,
                 count: 10
             }, function(data) {
-                var store = JSON.parse(sessionStorage[interactiveStoreName]);
+                var store = JSON.parse(sessionStorage[window.interactiveStoreName]);
                 store[type][query] = data;
-                sessionStorage[interactiveStoreName] = JSON.stringify(store);
+                sessionStorage[window.interactiveStoreName] = JSON.stringify(store);
                 callback(data);
             });
         };
@@ -270,7 +270,7 @@ $(document).ready(function() {
             return val;
         };
     };
-    window.interactiveSorter = function(query, items, key) {
+    window.interactiveSorter = function(query, items) {
         return items;
     };
     $("body").on("focus", "textarea", function() {
@@ -330,7 +330,7 @@ $(document).ready(function() {
                     if (!query) {
                         return li;
                     }
-                    return li.replace(new RegExp(">(.+?)(" + query.replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1") + ")", "gi"), function(s, $1, $2) {
+                    return li.replace(new RegExp(">(.+?)(" + query.replace(/([.*+?^=!:${}()|[\]/\\])/g, "\\$1") + ")", "gi"), function(s, $1, $2) {
                         if ($1 === "[") {
                             $1 = "";
                             $2 = "[" + $2;
@@ -523,7 +523,7 @@ $(document).ready(function() {
     plist.on("submit", ".frmcomment", function(e) {
         e.preventDefault();
         var last, hcid, hpid = $(this).data("hpid"),
-        refto = $("#commentlist" + hpid), error = $(this).find(".error").eq(0),
+        refto = $(this).closest('div[id^="commentlist"]'), error = $(this).find(".error").eq(0),
         pattern = 'div[id^="c"]', comments = refto.find(pattern),
         me = $(this);
         if (comments.length) {
@@ -625,7 +625,7 @@ $(document).ready(function() {
         }
         if (revno > 0) {
             N.json[getParentPostType(me)][func](obj, function(r) {
-                var tagTime = me.parent().parent(), timeVal = null;
+                var tagTime = me.parent().parent(), timeVal;
                 if (id === "hcid") {
                     tagTime = tagTime.find('a[id^="ndc"]');
                 } else {
@@ -641,7 +641,7 @@ $(document).ready(function() {
                     s.html("&#9654;&nbsp;");
                     me.parent().append(s);
                 }
-                var div = null, pidTag = null;
+                var div, pidTag;
                 if (id === "hcid") {
                     div = $("#" + refto).find(".nerdz_comments");
                     pidTag = $(document.createElement("span"));
@@ -681,7 +681,7 @@ $(document).ready(function() {
                 if (pidTag.html().search(/^#\d+$/) != -1) {
                     pidTag.html(pidTag.html() + " - rev: " + revno);
                 } else {
-                    pidTag.html(pidTag.html().replace(/(#.+?):\s*(\d+)/, function($0, $1, $2) {
+                    pidTag.html(pidTag.html().replace(/(#.+?):\s*(\d+)/, function($0, $1) {
                         return $1 + ": " + revno;
                     }));
                 }
@@ -704,7 +704,7 @@ $(document).ready(function() {
             id = "hcid";
             tagTime = me.parent().parent().children('a[id^="ndc"]');
         }
-        var storeName = getParentPostType(me) + "store" + func;
+        var storeName = getParentPostType(me) + "store" + func, div, pidTag;
         if (sessionStorage[storeName]) {
             var elms = JSON.parse(sessionStorage[storeName]);
             if (elms[me.data(id)]) {
@@ -734,7 +734,7 @@ $(document).ready(function() {
                 var d = me.parent().find(".oldrev");
                 var rev = parseInt(d.data("revisions")) + 1;
                 d.data("revisions", rev);
-                pidTag.html(pidTag.html().replace(/(#.+?):\s*(\d+)/, function($0, $1, $2) {
+                pidTag.html(pidTag.html().replace(/(#.+?):\s*(\d+)/, function($0, $1) {
                     return $1 + ": " + (rev == 1 ? rev + 1 : rev);
                 }));
                 if (id === "hcid") {
@@ -743,7 +743,7 @@ $(document).ready(function() {
                 div.prepend(pidTag);
                 if (rev >= parseInt(d.data("original-rev"))) {
                     me.remove();
-                    pidTag.html(pidTag.html().replace(/(#\d+).*:\s*(\d+)/, function($0, $1, $2) {
+                    pidTag.html(pidTag.html().replace(/(#\d+).*:\s*(\d+)/, function($0, $1) {
                         return $1;
                     }));
                 }
@@ -810,7 +810,7 @@ $(document).ready(function() {
     });
     plist.on("click", ".more_btn", function() {
         var moreBtn = $(this),
-        commentList = moreBtn.parents('div[id^="commentlist"]');
+        commentList = moreBtn.parents('div[id^="commentlist"]'),
         hpid = $(commentList.parentsUntil(plist, 'div[id^="post"]')[0]).data("hpid"),
         intCounter = moreBtn.data("morecount") || 0;
         if (moreBtn.data("inprogress") === "1") {
@@ -859,7 +859,7 @@ $(document).ready(function() {
         }, function(res) {
             btn.data("working", "0").text(btn.data("localization")).parent().hide();
             btnDb.find(".scroll_bottom_hidden").show().find(".scroll_bottom_separator").hide();
-            var parsed = $("<div>" + res + "</div>"), push = $("#commentlist" + hpid);
+            var parsed = $("<div>" + res + "</div>"), push = btn.closest('div[id^="commentlist"]');
             moreBtn.hide().data("morecount", Math.ceil(parseInt(parsed.find(".commentcount").html()) / 10));
             push.find('div[id^="c"]').remove();
             push.find("form.frmcomment").eq(0).parent().before(res);
@@ -901,7 +901,7 @@ $(document).ready(function() {
                     refto.html(post);
                 });
             } else {
-                alert(d.message);
+                alert(m.message);
             }
         });
     });
@@ -975,7 +975,6 @@ $(document).ready(function() {
         N.json[getParentPostType($(this))][getF](getObj, function(d) {
             var fid = refto.data("id") + "editform";
             refto.html(form(fid, id, d.message, $(".preview").html(), type));
-            var me = $(this);
             $("#" + fid).on("submit", function(e) {
                 e.preventDefault();
                 var me = $(this);

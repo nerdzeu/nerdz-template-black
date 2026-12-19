@@ -102,7 +102,7 @@ $(document).ready(function() {
             return;
         }
         $.each($(this).find("img"), function() {
-            m = (117 - $(this).height()) / 2;
+            var m = (117 - $(this).height()) / 2;
             if (m > 1) {
                 $(this).css("margin-top", m);
             }
@@ -118,7 +118,7 @@ $(document).ready(function() {
             hidden += "|" + pid;
             localStorage.setItem("hid", hidden);
         }
-        var lock = $("#post" + pid).find("img.imgunlocked");
+        var lock = $("#" + pid).find("img.imgunlocked");
         if (lock.length) {
             lock.eq(0).click();
         }
