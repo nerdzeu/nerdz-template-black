@@ -89,7 +89,18 @@
                 </p>
             </td>
             <td>
-                <input type="password" name="password" />
+                <input type="password" name="password" autocomplete="new-password" aria-label="{$password}" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                {$current_password}
+                <p class="small">
+                    {$current_password_needed}
+                </p>
+            </td>
+            <td>
+                <input type="password" name="current_password" autocomplete="current-password" aria-label="{$current_password}" />
             </td>
         </tr>
         <tr>
