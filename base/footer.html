@@ -2,7 +2,7 @@
 {if="!$logged_b"}
     <div id="footer_left">
         <div style="font-size: 7pt; margin-bottom: 5px;">
-            <a href="/information.php">{$information}</a> | <a href="/stats.php">{$stats}</a> | <a href="/terms.php">{$terms}</a>
+            <a href="/information.php">{$about_nerdz}</a> | <a href="/stats.php">{$stats}</a> | <a href="/terms.php">{$terms}</a>
         </div>
     </div>
     <span id="share">
@@ -17,7 +17,8 @@
         </a>
     </span>
     <form id="footersearch">
-        <input type="text" name="q" style="width: 55%" placeholder="{$search}" />
+        <input type="text" name="q" style="width: 55%" placeholder="{$search}" aria-label="{$search}" />
+        <button type="submit" class="sr-only">{$search}</button>
     </form>
 {/if}
 <a id="notifycounter" accesskey="x">{if="!$logged_b"}{$register}{/if}</a>

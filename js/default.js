@@ -227,7 +227,8 @@ $(document).ready(function() {
             }
         });
     });
-    $(".preview").on("click", function() {
+    $(".preview").on("click", function(e) {
+        e.preventDefault();
         var txt = $($(this).data("refto")).val();
         if (undefined !== txt && txt !== "") {
             window.open("/preview.php?message=" + encodeURIComponent(txt + " "));
@@ -1004,7 +1005,7 @@ $(document).ready(function() {
                 var newsrc = me.attr("src");
                 me.attr("class", "imgunlocked");
                 me.attr("src", newsrc.replace("/lock.png", "/unlock.png"));
-                me.attr("title", d.message);
+                me.attr({ title: d.message, alt: d.message });
             } else {
                 alert(d.message);
             }
@@ -1031,7 +1032,7 @@ $(document).ready(function() {
                 var newsrc = me.attr("src");
                 me.attr("class", "imglocked");
                 me.attr("src", newsrc.replace("/unlock.png", "/lock.png"));
-                me.attr("title", d.message);
+                me.attr({ title: d.message, alt: d.message });
             } else {
                 alert(d.message);
             }
@@ -1058,7 +1059,7 @@ $(document).ready(function() {
                 var newsrc = me.attr("src");
                 me.attr("class", "unlurk");
                 me.attr("src", newsrc.replace("/lurk.png", "/unlurk.png"));
-                me.attr("title", d.message);
+                me.attr({ title: d.message, alt: d.message });
             } else {
                 alert(d.message);
             }
@@ -1076,7 +1077,7 @@ $(document).ready(function() {
                 var newsrc = me.attr("src");
                 me.attr("class", "lurk");
                 me.attr("src", newsrc.replace("/unlurk.png", "/lurk.png"));
-                me.attr("title", d.message);
+                me.attr({ title: d.message, alt: d.message });
             } else {
                 alert(d.message);
             }
@@ -1094,7 +1095,7 @@ $(document).ready(function() {
                 var newsrc = me.attr("src");
                 me.attr("class", "unbookmark");
                 me.attr("src", newsrc.replace("/bookmark.png", "/unbookmark.png"));
-                me.attr("title", d.message);
+                me.attr({ title: d.message, alt: d.message });
             } else {
                 alert(d.message);
             }
@@ -1112,7 +1113,7 @@ $(document).ready(function() {
                 var newsrc = me.attr("src");
                 me.attr("class", "bookmark");
                 me.attr("src", newsrc.replace("/unbookmark.png", "/bookmark.png"));
-                me.attr("title", d.message);
+                me.attr({ title: d.message, alt: d.message });
             } else {
                 alert(d.message);
             }
@@ -1158,7 +1159,7 @@ $(document).ready(function() {
                 setTimeout(function() {
                     $("aside").hide();
                     setTimeout(function() {
-                        $("article").hide();
+                        $("#center_col, article").hide();
                         $("#loadtxt").css("text-align", "center").html("Javascript error: Query #" + parseInt(1 + Math.floor(Math.random() * 1e3)) + " failed.<br><span style='color:#F80012;font-size:20px'>!! JS SQL Injection Detected. Shutting down !!</span>");
                         setTimeout(function() {
                             $("body").load("/bsod.html", function() {

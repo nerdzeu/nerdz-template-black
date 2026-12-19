@@ -73,6 +73,7 @@
 }
 
 #footer_left {
+    color: #000;
     position: fixed;
     display: inline;
     bottom: 2px;
@@ -159,12 +160,15 @@
     margin-bottom: 10px;
 }
 
+/* rows 24 px apart: targets of 24 px (WCAG 2.2, 2.5.8) */
 #leftmenu li, #rightmenu li {
     margin-top: 3%;
+    line-height: 24px;
 }
 
 #leftmenu .item {
-    height: 21px;
+    height: 24px;
+    line-height: 24px;
 }
 
 #fast_nerdz {
@@ -172,8 +176,9 @@
     overflow: hidden;
 }
 
+/* #4A94E0: 5.4:1 on the page (#1D1B1B), 6.6:1 on black (WCAG AA: 4.5:1) */
 a:hover, a:visited, a:active, a:link, .qu_user a:visited, .qu_user a:active, .qu_user a:link, .atilda, .showcomments {
-    color: #2370B6;
+    color: #4A94E0;
     cursor: pointer;
     text-decoration: none;
 }
@@ -458,7 +463,7 @@ html, #body {
 }
 
 .light {
-    color: #777;
+    color: #909090;
     padding-bottom: 2px;
 }
 
@@ -703,3 +708,110 @@ html {
     box-sizing: inherit;
 }
 
+
+/* only for screen readers: the footer search's submit button (Enter submits) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* on the light grey of code blocks and of the footer: a darker blue (5.9:1 on #EEE) */
+.nerdz-code-wrapper a:link, .nerdz-code-wrapper a:visited, .nerdz-code-wrapper a:hover, .nerdz-code-wrapper a:active {
+    color: #1D5D99;
+}
+
+.prettyprint .str {
+    color: #060;
+}
+
+#footer_main a:link, #footer_main a:visited, #footer_main a:hover, #footer_main a:active {
+    color: #1D3F66;
+}
+
+/* the cookie notice (pages/footer.php, inline styles): readable text and button */
+#cookieChoiceInfo {
+    color: #555 !important;
+}
+
+#cookieChoiceInfo a {
+    color: #333 !important;
+}
+
+#cookieChoiceInfo #cookieChoiceDismiss {
+    color: #FFF !important;
+    background-color: #B34A00 !important;
+}
+
+/*
+ * Targets of 24x24 px at least (WCAG 2.2, 2.5.8), the look unchanged: the arrows that
+ * are links get a 24 px box, and ::after draws the 8 px arrow they drew themselves,
+ * centred; negative margins keep the place the arrow had. The arrows of the menus
+ * (span.rightarrow) are not targets: they stay as they are.
+ */
+a.downarrow, a.rightarrow, a.rightarrow-home {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    transform: none;
+}
+
+a.downarrow::after, a.rightarrow::after, a.rightarrow-home::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-color: #FFF;
+    border-style: solid;
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: translate(-50%, -50%) rotate(-45deg);
+    transition: transform 0.1s;
+}
+
+a.downarrow::after, a.rightarrow-home.toggled::after {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+a.downarrow.topright {
+    margin: -7px -5px -3px -3px;
+}
+
+a.rightarrow.bottomleft {
+    margin: -4px 0 -6px -7px;
+}
+
+a.rightarrow-home {
+    margin: -5px 0 -7px -5px;
+}
+
+/* the links of the side columns, one per line (lists, and the links an arrow leads):
+   24 px lines, so each is a 24 px target */
+#left_col li, #right_col li, #left_col .rightarrow + a, #right_col .rightarrow + a {
+    display: inline-block;
+    line-height: 24px;
+}
+
+#left_col li, #right_col li {
+    display: list-item;
+}
+
+/* the login and register fields: 24 px high */
+#loginfrm input[type="text"], #loginfrm input[type="password"], #center_col input[type="text"], #center_col input[type="password"] {
+    min-height: 24px;
+    box-sizing: border-box;
+}
+
+#loginfrm input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 4px !important;
+}

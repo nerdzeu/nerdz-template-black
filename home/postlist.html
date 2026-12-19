@@ -52,7 +52,7 @@
             <div class="nerdz_date">
                 <ul class="topnav">
                     <li>
-                    <a href="#" class="downarrow topright"></a>
+                    <a href="#" class="downarrow topright" aria-label="{$menu}"></a>
                     <ul class="subnav">
                         {if="$value.canremovepost_b"}
                         <li>
@@ -96,23 +96,23 @@
             </a>
             {if="$value.canshowlock_b"}
             {if="$value.lock_b"}
-            <img class="imglocked" data-hpid="{$value.hpid_n}" src="images/lock.png" alt="" width="16" height="16" title="{$recv_notify}" onclick="" />
+            <img class="imglocked" data-hpid="{$value.hpid_n}" src="images/lock.png" alt="{$recv_notify}" width="16" height="16" title="{$recv_notify}" onclick="" />
             {else}
-            <img class="imgunlocked" data-hpid="{$value.hpid_n}" src="images/unlock.png" alt="" width="16" height="16" title="{$not_recv_notify}" onclick="" />
+            <img class="imgunlocked" data-hpid="{$value.hpid_n}" src="images/unlock.png" alt="{$not_recv_notify}" width="16" height="16" title="{$not_recv_notify}" onclick="" />
             {/if}
             {/if}
             {if="$value.canshowlurk_b"}
             {if="$value.lurk_b"}
-            <img class="unlurk" data-hpid="{$value.hpid_n}" src="images/unlurk.png" alt="" width="16" height="16" title="Unlurk" style="float:right; margin-left:5px" onclick="" />
+            <img class="unlurk" data-hpid="{$value.hpid_n}" src="images/unlurk.png" alt="Unlurk" width="16" height="16" title="Unlurk" style="float:right; margin-left:5px" onclick="" />
             {else}
-            <img class="lurk" data-hpid="{$value.hpid_n}" src="images/lurk.png" alt="" width="16" height="16" title="Lurk" style="float:right; margin-left:5px" onclick="" />
+            <img class="lurk" data-hpid="{$value.hpid_n}" src="images/lurk.png" alt="Lurk" width="16" height="16" title="Lurk" style="float:right; margin-left:5px" onclick="" />
             {/if}
             {/if}
             {if="$value.canshowbookmark_b"}
             {if="$value.bookmark_b"}
-            <img class="unbookmark" data-hpid="{$value.hpid_n}" src="images/unbookmark.png" alt="" width="16" height="16" title="Unbookmark" style="float:right; margin-left:5px" onclick="" />
+            <img class="unbookmark" data-hpid="{$value.hpid_n}" src="images/unbookmark.png" alt="Unbookmark" width="16" height="16" title="Unbookmark" style="float:right; margin-left:5px" onclick="" />
             {else}
-            <img class="bookmark" data-hpid="{$value.hpid_n}" src="images/bookmark.png" alt="" width="16" height="16" title="Bookmark" style="float:right; margin-left:5px" onclick="" />
+            <img class="bookmark" data-hpid="{$value.hpid_n}" src="images/bookmark.png" alt="Bookmark" width="16" height="16" title="Bookmark" style="float:right; margin-left:5px" onclick="" />
             {/if}
             {/if}
         </div>

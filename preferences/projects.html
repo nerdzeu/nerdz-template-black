@@ -1,7 +1,7 @@
 <hr />
 {$projects_descr}
 <span style="float:right; margin-right:5%">
-    <button onclick="location.href='/project.php'">{$create}</button>
+    <button type="button" onclick="location.href='/project.php'">{$create}</button>
 </span>
 <hr />
 {$project_list}
@@ -19,7 +19,7 @@
             <a href="/{$value.name4link_n}">{$value.name_n}</a>
         </td>
         <td>
-            <button class="manageproject" data-id="{$value.id_n}">{$manage}</button>
+            <button type="button" class="manageproject" data-id="{$value.id_n}">{$manage}</button>
         </td>
     </tr>
     {/loop}

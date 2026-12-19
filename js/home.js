@@ -6,13 +6,8 @@ $(document).ready(function() {
     var load = false;
     $(".rightarrow-home").click(function(e) {
         e.preventDefault();
-        if (!$(this).hasClass("toggled")) {
-            $(this).addClass("toggled");
-            $(this).css("transform", "rotate(45deg)");
-        } else {
-            $(this).removeClass("toggled");
-            $(this).css("transform", "");
-        }
+        // the CSS turns the arrow (a.rightarrow-home.toggled)
+        $(this).toggleClass("toggled");
         $(this).parent().next(".hidden").toggle();
     });
     plist.html("<h1>" + loading + "...</h1>");

@@ -1,9 +1,9 @@
 <div id="main">
     <br /><br />
-    <aside id="left_col">
+    <aside id="left_col" aria-label="{$menu}">
         <p>{$presentation_n}</p>
     </aside>
-    <article id="center_col">
+    <main id="center_col">
     <form id="regfrm">
         <table style="width: 60%; margin: auto">
             <tr>
@@ -11,49 +11,49 @@
                     {$username}:
                 </td>
                 <td style="width:40%;vertical-align: middle">
-                    <input type="text" name="username" required /><br />
+                    <input type="text" name="username" aria-label="{$username}" required /><br />
                 </td>
             </tr>
             <tr>
                 <td>{$name}:</td>
                 <td>
-                    <input type="text" name="name" required /><br />
+                    <input type="text" name="name" aria-label="{$name}" required /><br />
                 </td>
             </tr>
             <tr>
                 <td>{$surname}:</td>
                 <td>
-                    <input type="text" name="surname" required /><br />
+                    <input type="text" name="surname" aria-label="{$surname}" required /><br />
                 </td>
             </tr>
             <tr>
                 <td>{$email}:</td>
                 <td>
-                    <input type="text" name="email" required /><br />
+                    <input type="text" name="email" aria-label="{$email}" required /><br />
                 </td>
             </tr>
             <tr>
                 <td>{$password}:</td>
                 <td>
-                    <input type="password" name="password" required /><br />
+                    <input type="password" name="password" aria-label="{$password}" required /><br />
                 </td>
             </tr>
             <tr>
                 <td>{$birth_date}:</td>
                 <td>
-                    <select name="birth_day">
+                    <select name="birth_day" aria-label="{$day}">
                         <option value="-1">{$day}</option>
                         {loop="days_a"}
                             <option value="{$value}">{$value}</option>
                         {/loop}
                     </select>
-                    <select name="birth_month">
+                    <select name="birth_month" aria-label="{$month}">
                         <option value="-1">{$month}</option>
                         {loop="months_a"}
                             <option value="{$value}">{$value}</option>
                         {/loop}
                     </select>
-                    <select name="birth_year">
+                    <select name="birth_year" aria-label="{$year}">
                         <option value="-1">{$year}</option>
                         {loop="years_a"}
                             <option value="{$value}">{$value}</option>
@@ -64,7 +64,7 @@
             <tr>
                 <td>{$timezone}:</td>
                 <td>
-                    <select name="timezone">
+                    <select name="timezone" aria-label="{$timezone}">
                     {loop="timezones_a"}
                         <option value="{$value}">{$value}</option>
                     {/loop}
@@ -74,11 +74,11 @@
                 <td>{$captcha}:</td>
                 <td>
                     <div>
-                        <img src="{$captchaurl_n}#" alt="" id="captcha" title="captcha" style="border: 1px solid #FFF" width="90" height="30" />
+                        <img src="{$captchaurl_n}#" alt="captcha" id="captcha" title="captcha" style="border: 1px solid #FFF" width="90" height="30" />
                         &nbsp;<span onclick="N.reloadCaptcha()" style="font-size:6pt; cursor: pointer">{$reload_captcha}</span>
                     </div>
                     <div>
-                        <input type="text" id="cptxt" name="captcha" required />
+                        <input type="text" id="cptxt" name="captcha" aria-label="{$captcha}" required />
                     </div>
                 </td>
             </tr>
@@ -90,8 +90,8 @@
             </tr>
         </table>
     </form>
-    </article>
-    <aside id="right_col">
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}">
         <div class="error" id="error"></div>
         <div id="done" class="error" style="color: #00FF00"></div>
     </aside>

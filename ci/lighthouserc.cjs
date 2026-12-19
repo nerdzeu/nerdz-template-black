@@ -4,11 +4,11 @@ const { BASE, LIGHTHOUSE, chromePath, chromeFlags } = require("./common.cjs");
 
 const urlPattern = (paths) => "^" + BASE.replace(/\./g, "\\.") + "(" + paths.map((p) => p.replace(/[.?]/g, "\\$&")).join("|") + ")$";
 
-// Accessibility and SEO are held at the scores the template had when its CI started (2026-12),
-// so they cannot get worse; raise them as the markup gets fixed.
+// The floors of the minimal template: accessibility 100; SEO 100 on guest pages and 90 on the
+// logged-in ones (they have no meta description: the site sets it for guests only).
 const everyPage = {
     "categories:performance": ["error", { minScore: 0.9 }],
-    "categories:accessibility": ["error", { minScore: 0.7 }],
+    "categories:accessibility": ["error", { minScore: 1 }],
     "categories:best-practices": ["error", { minScore: 1 }],
     "cumulative-layout-shift": ["error", { maxNumericValue: 0.1 }]
 };
@@ -32,13 +32,13 @@ module.exports = {
             assertMatrix: [
                 {
                     matchingUrlPattern: urlPattern(LIGHTHOUSE.guest),
-                    assertions: { ...everyPage, "categories:seo": ["error", { minScore: 0.9 }] }
+                    assertions: { ...everyPage, "categories:seo": ["error", { minScore: 1 }] }
                 },
                 {
                     // logged-in pages are not indexable, and their <head> (meta description) is
                     // written by the core, not by the template
                     matchingUrlPattern: urlPattern(LIGHTHOUSE.user),
-                    assertions: { ...everyPage, "categories:seo": ["error", { minScore: 0.75 }] }
+                    assertions: { ...everyPage, "categories:seo": ["error", { minScore: 0.9 }] }
                 }
             ]
         },

@@ -1,19 +1,19 @@
 <div id="main">
     <div id="left_col">&nbsp;</div>
-    <article id="center_col">
+    <main id="center_col">
         <table class="page">
             <tr>
-                <th>
+                <th scope="col">
                 {$position}
                 </th>
-                <th>
+                <th scope="col">
                 {$username}
                 </th>
-                <th>
+                <th scope="col">
                 {$comments}
                 </th>
 {if="!$monthly_b"}
-                <th>
+                <th scope="col">
                 {$rank}
                 </th>
 {/if}
@@ -40,6 +40,6 @@
             {$last_update}: {$lastupdate_n}
         </span>
         <br /><br /><br />
-    </article>
+    </main>
 </div>
 

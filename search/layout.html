@@ -3,17 +3,17 @@
         <div class="title">{$newest_trends}</div>
         <ol style="padding:0; list-style-type: none">
         {loop="newest_a"}
-            <li style="line-height:20px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
+            <li style="line-height:24px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
         {/loop}
         </ol>
         <div class="title">{$most_popular_trends}</div>
         <ol style="padding:0; list-style-type: none">
         {loop="popular_a"}
-            <li style="line-height:20px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
+            <li style="line-height:24px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
         {/loop}
         </ol>
     </div>
-    <article id="center_col">
+    <main id="center_col">
         <h1 style="margin-top:0;text-align:center;border-bottom:1px solid">
             {if="!empty($to_n) && !empty($to4link_n)"}
                 {if="$type_n != 'tag'"}
@@ -25,8 +25,8 @@
         <div id="postlist" data-mode="search" data-location="search" data-type="search">
             {$loading}...
         </div>
-    </article>
-    <aside id="right_col" class="page">
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}" class="page">
         {if="!empty($banners_a.120x600)"}
         <div class="title">{$advertisement}</div>
         <div class="box">

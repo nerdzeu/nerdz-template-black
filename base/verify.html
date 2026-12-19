@@ -1,11 +1,11 @@
 <div id="main">
     <br /><br />
-    <aside id="left_col">
+    <aside id="left_col" aria-label="{$menu}">
     <p>
         {$verify_your_email}
     </p>
     </aside>
-    <article id="center_col">
+    <main id="center_col">
         <p>{$verifydescr_n}</p>
         {if="$verifyid_n"}
         <form id="verifyfrm">
@@ -14,8 +14,8 @@
             <input type="submit" value="{$verify_confirm}" />
         </form>
         {/if}
-    </article>
-    <aside id="right_col">
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}">
         <div class="error" id="error"></div>
     </aside>
 </div>
