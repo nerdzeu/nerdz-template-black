@@ -34,7 +34,7 @@
     <div class="{if="$news_b"}news{else}nerdz_message{/if}">
         <div style="position:relative">
             {if="$canremovepost_b || $caneditpost_b || $canclosepost_b"}
-            <span class="nerdz_date">
+            <div class="nerdz_date">
                 <ul class="topnav">
                     <li>
                     <a href="#" class="downarrow topright"></a>
@@ -66,7 +66,7 @@
                     </ul>
                     </li>
                 </ul>
-            </span>
+            </div>
             {/if}
             {$message_n}
         </div>

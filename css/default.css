@@ -1,6 +1,6 @@
 #site_title {
     color: #000;
-    margin: 0 auto 1.5% auto;
+    margin: 0 auto 1.5%;
     width: 100%;
     background-color: #AFAFAF;
     display: block;
@@ -63,7 +63,7 @@
     background-color: #AFAFAF;
     text-align: center;
     border-top: 1px #000 solid;
-    bottom: 0px;
+    bottom: 0;
     clear: both;
     display: block;
     height: 24px;
@@ -81,10 +81,10 @@
 }
 
 #footersearch {
-    margin: 1px auto 1px auto;
+    margin: 1px auto;
 }
 
-#footersearch input[type=text] {
+#footersearch input[type="text"] {
     width: 40%;
     height: 21px;
 }
@@ -99,14 +99,14 @@
     position: fixed;
     display: block;
     bottom: 24px;
-    right: 0px;
+    right: 0;
     background-color: #000;
 }
 
 #notifycounter,#share,#bug_bar {
     position: fixed;
-    bottom: 0px;
-    right: 0px;
+    bottom: 0;
+    right: 0;
     background-color: #FFF;
     padding-top: 4px;
     padding-bottom: 1px;
@@ -124,15 +124,15 @@
 }
 
 #bug_bar {
-    left: 0px;
+    left: 0;
     width: 30px;
-    border: 0px;
+    border: 0;
 }
 
 #main {
     margin: auto;
     width: 98%;
-    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 #gotopm {
@@ -150,8 +150,7 @@
 }
 
 #rightmenu {
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden auto;
     max-height: 310px;
 }
 
@@ -183,11 +182,7 @@ label, .qu_ico, .imglocked, .imgunlocked, .lurk, .unlurk, .selectlang, .projlang
     cursor: pointer;
 }
 
-.more {
-    background-color: #000;
-}
-
-input[type=checkbox] {
+input[type="checkbox"] {
     transform: scale(0.8);
     padding: 0;
     margin:0;
@@ -204,12 +199,12 @@ input, option, select, textarea, button, .page th, .title, .follow, .unfollow {
     border-radius: 2.5px;
 }
 
-button, input[type=submit], .page th, .title, .follow, .unfollow {
+button, input[type="submit"], .page th, .title, .follow, .unfollow {
     padding-left: 1%;
     padding-right: 1%;
     border: 0.5px #000 solid;
     font-weight: bold;
-    word-wrap: normal;
+    overflow-wrap: normal;
     vertical-align: middle;
     cursor: pointer;
     border-radius: 2px;
@@ -227,7 +222,7 @@ body {
 }
 
 img {
-    border: 0px none;
+    border: 0 none;
 }
 
 iframe {
@@ -241,10 +236,11 @@ html, #body {
 }
 
 .box,.hidden {
-    margin: 5px auto 5px auto;
+    margin: 5px auto;
 }
 
 .more {
+    background-color: #000;
     position: relative;
     top: -12px;
     margin-bottom: -10px;
@@ -254,7 +250,7 @@ html, #body {
 }
 
 .nitem {
-    border-bottom: 1px solid #FFFFFF;
+    border-bottom: 1px solid #FFF;
 }
 
 .qu_ico, .imglocked, .imgunlocked, .lurk, .unlurk, .bookmark, .unbookmark, .delcomment {
@@ -302,8 +298,8 @@ html, #body {
     font-size: 90%;
     overflow: visible;
     padding: 3px;
-    border: 1px #FFFFFF solid;
-    word-wrap: break-word;
+    border: 1px #FFF solid;
+    overflow-wrap: break-word;
     margin-bottom: 10px;
 }
 
@@ -356,7 +352,7 @@ html, #body {
 }
 
 .nerdz_thumbsNumNeg {
-    color: #FF3300;
+    color: #F30;
 }
 
 .vote:hover, .revisions:hover {
@@ -370,7 +366,7 @@ html, #body {
 }
 
 .vote.down.voted {
-    color: #FF3300;
+    color: #F30;
     cursor: pointer;
 }
 
@@ -430,7 +426,6 @@ html, #body {
 }
 
 .img_frame-extended {
-    display: auto;
     width: auto;
     height: auto;
     border: none;
@@ -445,7 +440,7 @@ html, #body {
     height: auto;
     max-height: 100%;
     max-width: 100%;
-    margin-top: 0px !important;
+    margin-top: 0 !important;
 }
 
 .img_frame-extended span, .hidden {
@@ -453,7 +448,7 @@ html, #body {
 }
 
 .error {
-    color: #FF0000;
+    color: #F00;
     font-size: 80%;
     font-weight: bold;
 }
@@ -488,8 +483,7 @@ pre {
 .nerdz-code-wrapper {
     border-bottom: 1px solid;
     font-size: 110%;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: auto hidden;
 }
 
 .nerdz-code-title {
@@ -508,14 +502,15 @@ pre {
 }
 
 .prettyprint {
-    padding: 3px 3px 3px 3px;
+    padding: 3px;
 }
 
 .follow-list, .follow-list-home {
     list-style-type: none;
-    margin: 0px;
+    margin: 0;
     overflow: hidden;
 }
+
 .follow-list-home {
     padding:0;
 }
@@ -531,6 +526,7 @@ pre {
 .follow-list-item, .follow-list-item-home {
     float: left;
 }
+
 .follow-list-item-home {
     width:100%;
 }
@@ -585,7 +581,7 @@ ul.topnav li ul.subnav {
 ul.subnav {
     position: absolute;
     top: 12px;
-    right: 0px;
+    right: 0;
     z-index: 1;
 }
 
@@ -651,7 +647,7 @@ ul.topnav li ul.subnav li {
     color: black;
     border: 1px solid #DDD;
     border-radius: 3px;
-    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    box-shadow: 0 0 5px rgb(0 0 0 / 10%);
     min-width: 120px;
     max-height: 200px;
     overflow: auto;
@@ -659,33 +655,40 @@ ul.topnav li ul.subnav li {
 }
 
 .atwho-view .cur {
-    background: #3366FF;
+    background: #36F;
     color: white;
 }
+
 .atwho-view .cur small {
     color: white;
 }
+
 .atwho-view strong {
-    color: #3366FF;
+    color: #36F;
 }
+
 .atwho-view .cur strong {
     color: white;
-    font:bold;
+    font-weight: bold;
 }
+
 .atwho-view ul {
     /* width: 100px; */
     list-style:none;
     padding:0;
     margin:auto;
 }
+
 .atwho-view ul li {
     display: block;
     padding: 5px 10px;
     border-bottom: 1px solid #DDD;
     cursor: pointer;
+
     /* border-top: 1px solid #C8C8C8; */
     overflow: auto;
 }
+
 .atwho-view small {
     font-size: smaller;
     color: #777;
@@ -696,7 +699,7 @@ html {
     box-sizing: border-box;
 }
 
-*, *:before, *:after {
+*, *::before, *::after {
     box-sizing: inherit;
 }
 

@@ -1,0 +1,11 @@
+{
+  "extends": "stylelint-config-standard",
+  "ignoreFiles": ["**/*.cssmin.css", "node_modules/**"],
+  "rules": {
+    "selector-class-pattern": null,
+    "selector-id-pattern": null,
+    "no-descending-specificity": null,
+    "property-no-vendor-prefix": [true, { "ignoreProperties": ["text-size-adjust"] }],
+    "value-keyword-case": ["lower", { "ignoreProperties": ["/^font/"] }]
+  }
+}
