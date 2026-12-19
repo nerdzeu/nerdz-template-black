@@ -1,7 +1,7 @@
 <hr />
 Click on the {$create} button the create a new NERDZ application.
 <span style="float:right; margin-right:5%">
-    <button onclick="location.href='/application.php'">{$create}</button>
+    <button type="button" onclick="location.href='/application.php'">{$create}</button>
 </span>
 <hr />
 <b>API documentation</b>: <a href="https://api.nerdz.eu/docs">api.nerdz.eu/docs/</a>
@@ -22,7 +22,7 @@ Applications you created:
             {$value.name_n}
         </td>
         <td>
-            <button class="manage" data-id="{$value.id_n}">{$manage}</button>
+            <button type="button" class="manage" data-id="{$value.id_n}">{$manage}</button>
         </td>
     </tr>
     {/loop}

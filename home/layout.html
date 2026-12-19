@@ -1,12 +1,12 @@
 <div id="main">
-    <aside id="left_col">
+    <aside id="left_col" aria-label="{$menu}">
         <div>
             <div class="title">
                 NERDZ
             </div><br />
             <div id="leftmenu">
                 <div class="item">
-                    <a class="rightarrow-home"></a>
+                    <a href="#" class="rightarrow-home" aria-label="{$more}"></a>
                     <a id="profilePostList" href="#">NERDZ</a>
                     <span style="float:right">
                         <a href="/feed.php">
@@ -32,7 +32,7 @@
                     </div>
                 </div>
                 <div class="item">
-                    <a class="rightarrow-home"></a>
+                    <a href="#" class="rightarrow-home" aria-label="{$more}"></a>
                     <a href="/userslist.php">{$users_list}</a>
                 </div>
                 <div class="hidden">
@@ -46,7 +46,7 @@
                     <a href="/projectslist.php">{$projects_list}</a>
                 </div>
                 <div class="item">
-                    <a class="rightarrow-home"></a>
+                    <a href="#" class="rightarrow-home" aria-label="{$more}"></a>
                     {$bookmarks}
                 </div>
                 <div class="hidden">
@@ -56,8 +56,8 @@
                     </ul>
                 </div>
                 <div class="item">
-                    <a class="rightarrow-home"></a>
-                    <a href="/information.php">{$information}</a>
+                    <a href="#" class="rightarrow-home" aria-label="{$more}"></a>
+                    <a href="/information.php">{$about_nerdz}</a>
                 </div>
                 <div class="hidden">
                     <ul style="margin-left:20px; margin-bottom:10px">
@@ -74,13 +74,13 @@
         <div class="title">{$newest_trends}</div>
         <ol style="padding:0; list-style-type: none">
         {loop="newest_a"}
-            <li style="line-height:20px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
+            <li style="line-height:24px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
         {/loop}
         </ol>
         <div class="title">{$most_popular_trends}</div>
         <ol style="padding:0; list-style-type: none">
         {loop="popular_a"}
-            <li style="line-height:20px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
+            <li style="line-height:24px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
         {/loop}
         </ol>
         {if="!empty($banners_a.120x60)"}
@@ -93,7 +93,7 @@
         {/if}
         <br /><br />
     </aside>
-    <article id="center_col" class="page">
+    <main id="center_col" class="page">
         {include="common/form"}
         <div id="postlist" data-type="profile" data-location="home" data-mode="std"></div>
         <br /><br /><br />
@@ -102,8 +102,8 @@
         Location = where we are (used in the footer search)
         mode = tells to the scrolldown manager if the load standard messages (std) or continue the search (search)
         {/ignore}
-    </article>
-    <aside id="right_col" class="page">
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}" class="page">
     {if="!empty($followed_a)"}
         <div class="title" style="overflow:hidden">
             <span style="vertical-align:middle"><a href="/{$myusername4link_n}following" style="color:#000">{$you_follow}</a></span><br />

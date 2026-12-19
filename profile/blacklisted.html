@@ -1,16 +1,16 @@
 <div id="left_col">&nbsp;</div>
-<article id="center_col">
+<main id="center_col">
     <table class="page">
     <tr>
         {if="$canifollow_b"}
-            <th id="follow" data-id="{$id_n}">{$follow}</th>
+            <th scope="col" id="follow" data-id="{$id_n}">{$follow}</th>
         {else}
-            <th id="unfollow" data-id="{$id_n}">{$unfollow}</th>
+            <th scope="col" id="unfollow" data-id="{$id_n}">{$unfollow}</th>
         {/if}
             {if="$caniblacklist_b"}
-            <th id="blacklist" data-id="{$id_n}">Blacklist</th>
+            <th scope="col" id="blacklist" data-id="{$id_n}">Blacklist</th>
         {else}
-            <th id="unblacklist" data-id="{$id_n}">Unblacklist</th>
+            <th scope="col" id="unblacklist" data-id="{$id_n}">Unblacklist</th>
         {/if}
     </tr>
     </table>
@@ -27,4 +27,4 @@
         {$banners_a.468x60}
     </div>
     {/if}
-</article>
+</main>

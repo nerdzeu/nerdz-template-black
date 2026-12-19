@@ -1,10 +1,10 @@
 <div id="left_col"></div>
-<div id="center_col">
+<main id="center_col">
 <form id="srclist" data-limit="20">
     <table style="margin: auto" class="page">
     <tr style="cursor: pointer">
-        <th style="width:15%">{$name}</th>
-        <th style="width:84%">{$description}</th>
+        <th scope="col" style="width:15%">{$name}</th>
+        <th scope="col" style="width:84%">{$description}</th>
     </tr>
     {loop="list_a"}
         {if="$counter%2"}
@@ -36,6 +36,7 @@
     </tr>
 </table>
 </form>
+</main>
 <script>
     $(document).ready(function() {
         $("#srclst").submit(function(event) {

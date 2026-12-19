@@ -1,5 +1,5 @@
 <div id="main">
-    <aside id="left_col">
+    <aside id="left_col" aria-label="{$menu}">
         <div>
             <div style="text-align: center; margin-bottom:3px">
 {ignore} src="foto#" così facendo il parser di raintpl non sovrascrive l'url{/ignore}
@@ -15,9 +15,9 @@
             <table class="page">
                 <tr class="small">
                     {if="$canifollow_b"}
-                        <th id="follow" class="project" data-id="{$id_n}">{$follow}</th>
+                        <th scope="col" id="follow" class="project" data-id="{$id_n}">{$follow}</th>
                     {else}
-                        <th id="unfollow" class="project" data-id="{$id_n}">{$unfollow}</th>
+                        <th scope="col" id="unfollow" class="project" data-id="{$id_n}">{$unfollow}</th>
                     {/if}
                 </tr>
             </table>
@@ -63,7 +63,7 @@
         </div>
         <br /><br />
     </aside>
-    <article id="center_col" class="page">
+    <main id="center_col" class="page">
     {if="$canwrite_b"}
         {include="common/form"}
     {/if}
@@ -74,8 +74,8 @@
             {/if}
         </div>
         <br /><br />
-    </article>
-    <aside id="right_col" class="page">
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}" class="page">
 
     {if="!empty($description_n)"}
         <div class="title">{$description}</div>

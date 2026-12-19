@@ -1,5 +1,5 @@
 <div id="main">
-    <aside id="left_col">
+    <aside id="left_col" aria-label="{$menu}">
         <div>
             <div style="text-align: center; margin-bottom:3px">
 {ignore} NOTE: src="url#". Adding the final # tells the parser to do not overwrite the URL{/ignore}
@@ -27,18 +27,18 @@
         {if="$canshowmenu_b"}
             <table class="page">
             <tr class="small">
-                <th id="profilepm">
+                <th scope="col" id="profilepm">
                     {$pm}
                 </th>
                 {if="$canifollow_b"}
-                    <th id="follow" data-id="{$id_n}">{$follow}</th>
+                    <th scope="col" id="follow" data-id="{$id_n}">{$follow}</th>
                 {else}
-                    <th id="unfollow" data-id="{$id_n}">{$unfollow}</th>
+                    <th scope="col" id="unfollow" data-id="{$id_n}">{$unfollow}</th>
                 {/if}
                     {if="$caniblacklist_b"}
-                    <th id="blacklist" data-id="{$id_n}">Blacklist</th>
+                    <th scope="col" id="blacklist" data-id="{$id_n}">Blacklist</th>
                 {else}
-                    <th id="unblacklist" data-id="{$id_n}">Unblacklist</th>
+                    <th scope="col" id="unblacklist" data-id="{$id_n}">Unblacklist</th>
                 {/if}
             </tr>
             </table>
@@ -104,7 +104,7 @@
             <br /><br />
         </div>
     </aside>
-    <article id="center_col" class="page">
+    <main id="center_col" class="page">
     {if="$canwrite_b"}
         {include="common/form"}
     {/if}
@@ -114,8 +114,8 @@
             {/if}
         </div>
         <br /><br />
-    </article>
-    <aside id="right_col" class="page">
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}" class="page">
     {if="!empty($biography_n)"}
         <div class="title">{$biography}</div>
         <div class="box" style="overflow:hidden">

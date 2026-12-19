@@ -1,10 +1,10 @@
 <div id="left_col">&nbsp;</div>
-<article id="center_col">
+<main id="center_col">
     <table style="margin: auto" class="page">
         <tr style="cursor: pointer">
-            <th style="width:5%" id="id">{$id}</th>
-            <th style="width:10%" id="name">{$name}</th>
-            <th style="width:85%" id="description">{$description}</th>
+            <th scope="col" style="width:5%" id="id">{$id}</th>
+            <th scope="col" style="width:10%" id="name">{$name}</th>
+            <th scope="col" style="width:85%" id="description">{$description}</th>
         </tr>
     {loop="list_a"}
         <tr>
@@ -27,4 +27,4 @@
     {/if}
 
     <br /><br /><br />
-</article>
+</main>

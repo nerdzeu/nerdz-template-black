@@ -95,16 +95,14 @@ ci/check.sh site     # only the stack, render, PHP log and HTML checks (what ner
    JavaScript or console errors, horizontal overflow and broken interactions (comments,
    notifications, PMs, settings tabs);
 5. the **PHP error log** must stay empty: no error, warning or deprecation;
-6. **html-validate** (standard rules) on the HTML the server sent, including the fragments
-   loaded over AJAX;
-7. **Lighthouse** (`ci/lighthouserc.cjs`, desktop): performance at least 90, best practices 100,
-   CLS at most 0.1. Accessibility (70) and SEO (90 on guest pages, 75 on logged-in ones) are held
-   at the scores the template had when its CI started, so they cannot get worse.
+6. **html-validate** (standard and accessibility rules) on the HTML the server sent, including
+   the fragments loaded over AJAX;
+7. **Lighthouse** (`ci/lighthouserc.cjs`, desktop): performance at least 90, best practices and
+   accessibility 100, SEO 100 on guest pages and 90 on logged-in ones (the site gives them no
+   meta description), CLS at most 0.1.
 
-The accessibility rules of html-validate are not on yet: the markup has about 130 problems
-(tables without header scopes, icons with an empty alt and a title, forms without a submit
-button, unnamed landmarks). Fix them, then add `"html-validate:a11y"` to `.htmlvalidate.json`
-and raise the Lighthouse floors.
+Targets are 24 px at least (WCAG 2.2, 2.5.8): the arrows that are links have a 24 px box with
+the 8 px arrow drawn inside it (`::after`), and the links of the side columns are 24 px lines.
 
 Screenshots, the validated HTML and the Lighthouse reports end up in `.ci-out/`.
 

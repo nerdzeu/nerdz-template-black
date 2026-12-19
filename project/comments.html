@@ -26,9 +26,9 @@
             <a href="#{$value.uid_n}" title="Permalink" style="color: #fff" data-refto="post{$value.hpid_n}" id="nd{$value.uid_n}{$value.hcid_n}">{$value.date_n} {$value.time_n}</a>
             {if="$value.canshowlock_b"}
                 {if="$value.lock_b"}
-                    <img class="imglocked" width="16" height="16" data-hpid="{$value.hpid_n}" data-silent="{$value.fromid_n}" src="images/lock.png" alt="" title="{$recv_notify}" onclick="" />
+                    <img class="imglocked" width="16" height="16" data-hpid="{$value.hpid_n}" data-silent="{$value.fromid_n}" src="images/lock.png" alt="{$recv_notify}" title="{$recv_notify}" onclick="" />
                 {else}
-                    <img width="16" height="16" class="imgunlocked" data-hpid="{$value.hpid_n}" data-silent="{$value.fromid_n}" src="images/unlock.png" alt="" title="{$not_recv_notify}" onclick="" />
+                    <img width="16" height="16" class="imgunlocked" data-hpid="{$value.hpid_n}" data-silent="{$value.fromid_n}" src="images/unlock.png" alt="{$not_recv_notify}" title="{$not_recv_notify}" onclick="" />
                 {/if}
             {/if}
             <span class="thumbs">
