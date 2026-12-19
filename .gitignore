@@ -3,3 +3,6 @@
 .DS_Store
 *.swp
 *.orig
+node_modules/
+.ci-out/
+.lighthouseci/

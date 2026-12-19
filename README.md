@@ -68,3 +68,47 @@ The CSS classes `quote` and `spoiler` are mandatory, as they're the classes used
 Add them to the default css or just in the css file(s) used in pages that will be using those tags (home, profile, project).  
 
 The classes `.img_frame` and `.img_frame-extended` are also mandatory, as they're the classes used to show images.
+
+
+Checks
+------
+The CI runs `ci/check.sh`, and so can you:
+
+```sh
+npm ci
+ci/check.sh          # everything (Docker and Chrome or Chromium needed)
+ci/check.sh lint     # only stylelint, eslint and the template.values check
+ci/check.sh site     # only the stack, render, PHP log and HTML checks (what nerdz.eu's CI runs)
+```
+
+`ci/check.sh` runs, failing on the first problem:
+
+1. **stylelint** on the CSS and **eslint** on the JavaScript (the vendored jQuery plugins are skipped);
+2. a **template.values** check: it parses, every CSS and JS file it names exists, and the
+   language files that exist (they are optional) parse;
+3. a throwaway **stack** (`ci/stack.sh`): nerdz.eu cloned from GitHub, dependencies from its
+   `composer.lock`, the schema from nerdzeu/docker plus `ci/seed.sql`, PHP in the production
+   image behind Caddy for TLS. The template is served as template 1 to the test user and as
+   template 0 to guests;
+4. **render** (`ci/render.mjs`): every page, as a guest and as the test user, at 1440px and 1024px
+   (this template is desktop-only: phones get the mobile template). It fails on HTTP errors,
+   JavaScript or console errors, horizontal overflow and broken interactions (comments,
+   notifications, PMs, settings tabs);
+5. the **PHP error log** must stay empty: no error, warning or deprecation;
+6. **html-validate** (standard rules) on the HTML the server sent, including the fragments
+   loaded over AJAX;
+7. **Lighthouse** (`ci/lighthouserc.cjs`, desktop): performance at least 90, best practices 100,
+   CLS at most 0.1. Accessibility (70) and SEO (90 on guest pages, 75 on logged-in ones) are held
+   at the scores the template had when its CI started, so they cannot get worse.
+
+The accessibility rules of html-validate are not on yet: the markup has about 130 problems
+(tables without header scopes, icons with an empty alt and a title, forms without a submit
+button, unnamed landmarks). Fix them, then add `"html-validate:a11y"` to `.htmlvalidate.json`
+and raise the Lighthouse floors.
+
+Screenshots, the validated HTML and the Lighthouse reports end up in `.ci-out/`.
+
+Useful settings: `NERDZ_SRC=/path/to/nerdz.eu` tests against a local checkout instead of a
+clone, `NERDZ_REF` picks the branch to clone, `KEEP_STACK=1` leaves the stack running
+(then `ci/stack.sh down`). The stack listens on ports 55432, 58080 and 58443; see the top of
+`ci/stack.sh` to change them.
