@@ -1,7 +1,10 @@
 name: CI
 
+# pull_request runs a PR once (on its merge with master), push to master after the merge:
+# a push to a PR branch no longer starts a second, identical run
 on:
   push:
+    branches: [master]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -11,6 +14,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
