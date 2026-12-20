@@ -335,6 +335,17 @@ html, #body {
     overflow: hidden;
 }
 
+/* a Markdown quote (> text) */
+blockquote.quote {
+    margin: 6px 1% 8px 3%;
+    padding: 4px 8px;
+    border: 1px solid #AFAFAF;
+    border-left: 4px solid #FB3;
+}
+
+blockquote.quote > :first-child { margin-top: 0; }
+blockquote.quote > :last-child { margin-bottom: 0; }
+
 .nerdz_date {
     display: inline;
     float: right;
