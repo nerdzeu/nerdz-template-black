@@ -1,0 +1,116 @@
+<h2>Formatação</h2>
+<p>As mensagens são escritas em <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>, mais algumas tags do NERDZ. À esquerda o que você escreve, à direita o que obtém.</p>
+<h3>Texto</h3>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+**negrito**, *itálico*, ~~riscado~~
+<u>sublinhado</u>, <small>pequeno</small>, <big>grande</big>
+</nerdz-example>
+<nerdz-example>
+Primeira linha
+segunda linha
+
+Um novo parágrafo
+</nerdz-example>
+<nerdz-example>
+# Título
+## Subtítulo
+</nerdz-example>
+</table>
+<h3>Links e imagens</h3>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+[NERDZ](https://www.nerdz.eu/)
+https://www.nerdz.eu/ vira um link sozinho
+</nerdz-example>
+<nerdz-example>
+![o logo](https://www.nerdz.eu/static/images/N.png)
+</nerdz-example>
+</table>
+<h3>Menções e hashtags</h3>
+<p>Os usuários que você menciona recebem uma notificação. Uma hashtag é um link para a sua busca.</p>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+[user]nessuno[/user] escreveu em [project]NERDZ[/project] sobre #php
+</nerdz-example>
+</table>
+<h3>Citações, listas, tabelas</h3>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+> **Pessoa:**
+> Navegar é preciso; viver não é preciso.
+</nerdz-example>
+<nerdz-example>
+- um
+- dois
+
+1. primeiro
+2. segundo
+</nerdz-example>
+<nerdz-example>
+Acima
+
+***
+
+Abaixo
+</nerdz-example>
+<nerdz-example>
+| Linguagem | Ano  |
+|-----------|------|
+| C         | 1972 |
+| Go        | 2009 |
+</nerdz-example>
+</table>
+<h3>Código</h3>
+<p>A linguagem depois de <code>```</code> também é uma hashtag do post.</p>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+Rode `make test` primeiro
+</nerdz-example>
+<nerdz-example>
+```php
+<?php
+echo "Olá, NERDZ";
+```
+</nerdz-example>
+</table>
+<h3>Spoilers</h3>
+<p>As tags de um spoiler ficam em linhas próprias. O seu rótulo também é uma hashtag do post.</p>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+[spoiler]
+Ele estava morto desde o início.
+[/spoiler]
+
+[spoiler=got]
+O inverno chegou.
+[/spoiler]
+</nerdz-example>
+</table>
+<h3>Fórmulas</h3>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+[m]e^{i\pi} + 1 = 0[/m]
+
+[math]\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}[/math]
+</nerdz-example>
+</table>
+<h3>Vídeos, música e posts</h3>
+<p>Um link sozinho na sua linha para um destes sites vira o seu player ou o seu post: YouTube, Vimeo, Dailymotion, vídeos do Facebook, Imgur (gifv), Twitter/X, GitHub Gist, Spotify, SoundCloud, Deezer. Qualquer outro link continua sendo um link.</p>
+<pre>https://www.youtube.com/watch?v=…</pre>
+<h3>Caracteres especiais</h3>
+<p>Uma barra invertida antes de um caractere o mostra como ele é.</p>
+<table class="formatting">
+<tr><th>Você escreve</th><th>Você obtém</th></tr>
+<nerdz-example>
+\*não itálico\*
+\# não é um título
+</nerdz-example>
+</table>

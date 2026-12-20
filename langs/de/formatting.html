@@ -1,0 +1,116 @@
+<h2>Formatierung</h2>
+<p>Nachrichten werden in <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a> geschrieben, dazu ein paar Tags von NERDZ. Links steht, was du schreibst, rechts, was daraus wird.</p>
+<h3>Text</h3>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+**fett**, *kursiv*, ~~durchgestrichen~~
+<u>unterstrichen</u>, <small>klein</small>, <big>groß</big>
+</nerdz-example>
+<nerdz-example>
+Erste Zeile
+zweite Zeile
+
+Ein neuer Absatz
+</nerdz-example>
+<nerdz-example>
+# Titel
+## Untertitel
+</nerdz-example>
+</table>
+<h3>Links und Bilder</h3>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+[NERDZ](https://www.nerdz.eu/)
+https://www.nerdz.eu/ wird von selbst ein Link
+</nerdz-example>
+<nerdz-example>
+![das Logo](https://www.nerdz.eu/static/images/N.png)
+</nerdz-example>
+</table>
+<h3>Erwähnungen und Hashtags</h3>
+<p>Wen du erwähnst, bekommt eine Benachrichtigung. Ein Hashtag ist ein Link zu seiner Suche.</p>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+[user]nessuno[/user] hat in [project]NERDZ[/project] über #php geschrieben
+</nerdz-example>
+</table>
+<h3>Zitate, Listen, Tabellen</h3>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+> **Goethe:**
+> Mehr Licht!
+</nerdz-example>
+<nerdz-example>
+- eins
+- zwei
+
+1. erstens
+2. zweitens
+</nerdz-example>
+<nerdz-example>
+Oben
+
+***
+
+Unten
+</nerdz-example>
+<nerdz-example>
+| Sprache | Jahr |
+|---------|------|
+| C       | 1972 |
+| Go      | 2009 |
+</nerdz-example>
+</table>
+<h3>Code</h3>
+<p>Die Sprache nach <code>```</code> ist auch ein Hashtag des Posts.</p>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+Starte zuerst `make test`
+</nerdz-example>
+<nerdz-example>
+```php
+<?php
+echo "Hallo, NERDZ";
+```
+</nerdz-example>
+</table>
+<h3>Spoiler</h3>
+<p>Die Tags eines Spoilers stehen in eigenen Zeilen. Seine Beschriftung ist auch ein Hashtag des Posts.</p>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+[spoiler]
+Er war von Anfang an tot.
+[/spoiler]
+
+[spoiler=got]
+Der Winter ist da.
+[/spoiler]
+</nerdz-example>
+</table>
+<h3>Formeln</h3>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+[m]e^{i\pi} + 1 = 0[/m]
+
+[math]\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}[/math]
+</nerdz-example>
+</table>
+<h3>Videos, Musik und Posts</h3>
+<p>Ein Link allein in seiner Zeile zu einer dieser Seiten wird zu ihrem Player oder Post: YouTube, Vimeo, Dailymotion, Facebook-Videos, Imgur (gifv), Twitter/X, GitHub Gist, Spotify, SoundCloud, Deezer. Jeder andere Link bleibt ein Link.</p>
+<pre>https://www.youtube.com/watch?v=…</pre>
+<h3>Sonderzeichen</h3>
+<p>Ein Backslash vor einem Zeichen zeigt es so, wie es ist.</p>
+<table class="formatting">
+<tr><th>Du schreibst</th><th>Du bekommst</th></tr>
+<nerdz-example>
+\*nicht kursiv\*
+\# kein Titel
+</nerdz-example>
+</table>

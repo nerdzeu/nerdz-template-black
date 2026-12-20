@@ -1,0 +1,116 @@
+<h2>Formatting</h2>
+<p>Messages are written in <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>, plus a few tags of NERDZ. Here, on the left what you write, on the right what you get.</p>
+<h3>Text</h3>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+**bold**, *italic*, ~~struck through~~
+<u>underlined</u>, <small>small</small>, <big>big</big>
+</nerdz-example>
+<nerdz-example>
+First line
+second line
+
+A new paragraph
+</nerdz-example>
+<nerdz-example>
+# Title
+## Subtitle
+</nerdz-example>
+</table>
+<h3>Links and images</h3>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+[NERDZ](https://www.nerdz.eu/)
+https://www.nerdz.eu/ becomes a link by itself
+</nerdz-example>
+<nerdz-example>
+![the logo](https://www.nerdz.eu/static/images/N.png)
+</nerdz-example>
+</table>
+<h3>Mentions and hashtags</h3>
+<p>The users you mention receive a notification. A hashtag is a link to its search.</p>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+[user]nessuno[/user] wrote in [project]NERDZ[/project] about #php
+</nerdz-example>
+</table>
+<h3>Quotes, lists, tables</h3>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+> **Larry Wall:**
+> There's more than one way to do it.
+</nerdz-example>
+<nerdz-example>
+- one
+- two
+
+1. first
+2. second
+</nerdz-example>
+<nerdz-example>
+Above
+
+***
+
+Below
+</nerdz-example>
+<nerdz-example>
+| Language | Year |
+|----------|------|
+| C        | 1972 |
+| Go       | 2009 |
+</nerdz-example>
+</table>
+<h3>Code</h3>
+<p>The language after <code>```</code> is a hashtag of the post too.</p>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+Run `make test` first
+</nerdz-example>
+<nerdz-example>
+```php
+<?php
+echo "Hello, NERDZ";
+```
+</nerdz-example>
+</table>
+<h3>Spoilers</h3>
+<p>The tags of a spoiler go on lines of their own. Its label is a hashtag of the post too.</p>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+[spoiler]
+He was dead from the start.
+[/spoiler]
+
+[spoiler=got]
+Winter came.
+[/spoiler]
+</nerdz-example>
+</table>
+<h3>Formulas</h3>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+[m]e^{i\pi} + 1 = 0[/m]
+
+[math]\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}[/math]
+</nerdz-example>
+</table>
+<h3>Videos, music and posts</h3>
+<p>A link alone on its line to one of these sites becomes its player or its post: YouTube, Vimeo, Dailymotion, Facebook videos, Imgur (gifv), Twitter/X, GitHub Gist, Spotify, SoundCloud, Deezer. Any other link stays a link.</p>
+<pre>https://www.youtube.com/watch?v=…</pre>
+<h3>Escaping</h3>
+<p>A backslash before a character shows it as it is.</p>
+<table class="formatting">
+<tr><th>You write</th><th>You get</th></tr>
+<nerdz-example>
+\*not italic\*
+\# not a heading
+</nerdz-example>
+</table>
