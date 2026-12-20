@@ -49,6 +49,22 @@ if [ "$MODE" != site ]; then
         console.error("missing files:", missing.join(", "));
         process.exit(1);
     }
+    // the strings the JS reads (N.getLangData().KEY) are the ones listed in "lang": any
+    // other is undefined on the page
+    const listed = new Set();
+    const keys = (v) => Array.isArray(v) ? v.forEach(keys) : v && typeof v === "object" ?
+        Object.entries(v).forEach(([k, x]) => k === "lang" && Array.isArray(x) ? x.forEach((s) => listed.add(s)) : keys(x)) : 0;
+    keys(cfg.js);
+    const unlisted = new Set();
+    for (const f of fs.readdirSync("js").filter((f) => f.endsWith(".js") && !f.endsWith(".min.js"))) {
+        for (const m of fs.readFileSync("js/" + f, "utf8").matchAll(/getLangData\(\)\.([A-Z_]+)/g)) {
+            listed.has(m[1]) || unlisted.add(m[1]);
+        }
+    }
+    if (unlisted.size) {
+        console.error("strings the JS reads but template.values does not list:", [...unlisted].join(", "));
+        process.exit(1);
+    }
     console.log("ok");'
 fi
 
