@@ -55,7 +55,7 @@ const PAGES = {
         "/terms.php",
         "/stats.php",
         "/rank.php",
-        "/bbcode.php",
+        "/formatting.php",
         "/tester.",
         "/compilers:"
     ],

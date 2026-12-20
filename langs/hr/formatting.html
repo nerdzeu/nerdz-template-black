@@ -1,0 +1,116 @@
+<h2>Oblikovanje</h2>
+<p>Poruke se pišu u <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdownu</a>, uz nekoliko NERDZ oznaka. Lijevo je ono što pišeš, desno ono što dobiješ.</p>
+<h3>Tekst</h3>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+**podebljano**, *ukošeno*, ~~precrtano~~
+<u>podcrtano</u>, <small>malo</small>, <big>veliko</big>
+</nerdz-example>
+<nerdz-example>
+Prvi redak
+drugi redak
+
+Novi odlomak
+</nerdz-example>
+<nerdz-example>
+# Naslov
+## Podnaslov
+</nerdz-example>
+</table>
+<h3>Poveznice i slike</h3>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+[NERDZ](https://www.nerdz.eu/)
+https://www.nerdz.eu/ sama postaje poveznica
+</nerdz-example>
+<nerdz-example>
+![logo](https://www.nerdz.eu/static/images/N.png)
+</nerdz-example>
+</table>
+<h3>Spominjanja i hashtagovi</h3>
+<p>Korisnici koje spomeneš dobivaju obavijest. Hashtag je poveznica na svoju pretragu.</p>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+[user]nessuno[/user] je pisao u [project]NERDZ[/project] o #php
+</nerdz-example>
+</table>
+<h3>Citati, popisi, tablice</h3>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+> **Tesla:**
+> Sadašnjost je njihova; budućnost je moja.
+</nerdz-example>
+<nerdz-example>
+- jedan
+- dva
+
+1. prvo
+2. drugo
+</nerdz-example>
+<nerdz-example>
+Gore
+
+***
+
+Dolje
+</nerdz-example>
+<nerdz-example>
+| Jezik | Godina |
+|-------|--------|
+| C     | 1972   |
+| Go    | 2009   |
+</nerdz-example>
+</table>
+<h3>Kôd</h3>
+<p>Jezik nakon <code>```</code> je i hashtag objave.</p>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+Prvo pokreni `make test`
+</nerdz-example>
+<nerdz-example>
+```php
+<?php
+echo "Bok, NERDZ";
+```
+</nerdz-example>
+</table>
+<h3>Spojleri</h3>
+<p>Oznake spojlera idu u zasebne retke. Njegova oznaka je i hashtag objave.</p>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+[spoiler]
+Bio je mrtav od početka.
+[/spoiler]
+
+[spoiler=got]
+Zima je stigla.
+[/spoiler]
+</nerdz-example>
+</table>
+<h3>Formule</h3>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+[m]e^{i\pi} + 1 = 0[/m]
+
+[math]\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}[/math]
+</nerdz-example>
+</table>
+<h3>Videi, glazba i objave</h3>
+<p>Poveznica sama u svom retku na jednu od ovih stranica postaje njezin player ili objava: YouTube, Vimeo, Dailymotion, Facebook videi, Imgur (gifv), Twitter/X, GitHub Gist, Spotify, SoundCloud, Deezer. Svaka druga poveznica ostaje poveznica.</p>
+<pre>https://www.youtube.com/watch?v=…</pre>
+<h3>Posebni znakovi</h3>
+<p>Obrnuta kosa crta ispred znaka prikazuje ga onakvim kakav jest.</p>
+<table class="formatting">
+<tr><th>Pišeš</th><th>Dobiješ</th></tr>
+<nerdz-example>
+\*nije ukošeno\*
+\# nije naslov
+</nerdz-example>
+</table>

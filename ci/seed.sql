@@ -18,7 +18,7 @@ INSERT INTO special_groups(role,counter) VALUES ('ISSUE',2),('GLOBAL_NEWS',3);
 
 INSERT INTO followers("from","to") VALUES (1,2),(2,1),(1,5),(1,6),(1,7),(5,1),(6,1);
 
-UPDATE profiles SET biography = 'Just a tester. I write [b]tests[/b] for a living.',
+UPDATE profiles SET biography = 'Just a tester. I write **tests** for a living.',
                     quotes = 'Talk is cheap. Show me the code.',
                     website = 'https://example.com', github = 'https://github.com/example'
  WHERE counter = 1;
@@ -28,27 +28,37 @@ INSERT INTO interests("from",value) VALUES (1,'php'),(1,'postgres'),(1,'css');
 INSERT INTO posts("from","to",message,time) VALUES
  (5,5,'Analytical engines are fun. #math #history', now() - interval '3 days'),
  (2,1,'Hey [user]tester[/user], did you see the new release? #release', now() - interval '2 days'),
- (6,6,'[quote=linus]Talk is cheap. Show me the code.[/quote]
+ (6,6,'> **linus:**
+> Talk is cheap. Show me the code.
+
 Here it is:
-[code=c]#include &lt;stdio.h&gt;
+```c
+#include <stdio.h>
 int main(void) {
     printf("hello, nerdz\n");
     return 0;
-}[/code]', now() - interval '1 day'),
- (7,7,'Found the first actual bug today. [spoiler=what was it?]A moth.[/spoiler] #history', now() - interval '20 hours'),
- (3,3,'[big]NERDZ news[/big]: the site now runs on PHP 8.5 and has a new template.', now() - interval '10 hours'),
- (1,1,'hello [b]world[/b] from the [url=https://example.com]minimal[/url] template!
-A second line, with [i]italic[/i], [u]underline[/u] and [del]strike[/del].
+}
+```', now() - interval '1 day'),
+ (7,7,'Found the first actual bug today. #history
+[spoiler=what was it?]
+A moth.
+[/spoiler]', now() - interval '20 hours'),
+ (3,3,'<big>NERDZ news</big>: the site now runs on PHP 8.5 and has a new template.', now() - interval '10 hours'),
+ (1,1,'hello **world** from the [minimal](https://example.com) template!
+A second line, with *italic*, <u>underline</u> and ~~strike~~.
 #css #php', now() - interval '3 hours'),
  (5,1,'Longer post to test wrapping and the expand behaviour. ' || repeat('Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ', 12), now() - interval '1 hour');
 
 INSERT INTO comments("from","to",hpid,message,time) VALUES
  (2,1,6,'nice! #css', now() - interval '2 hours'),
- (5,1,6,'[quote=tester]hello world[/quote] hello to you', now() - interval '90 minutes'),
+ (5,1,6,'> **tester:**
+> hello world
+
+hello to you', now() - interval '90 minutes'),
  (1,1,6,'thanks [user]ada[/user]', now() - interval '80 minutes'),
  (6,6,3,'compiles fine', now() - interval '23 hours');
 
-INSERT INTO groups_posts("from","to",message,time) VALUES (1,1,'Welcome to the [b]compilers[/b] project. #compilers', now() - interval '5 hours');
+INSERT INTO groups_posts("from","to",message,time) VALUES (1,1,'Welcome to the **compilers** project. #compilers', now() - interval '5 hours');
 INSERT INTO groups_comments("from","to",hpid,message,time) VALUES (2,1,1,'first!', now() - interval '4 hours');
 INSERT INTO pms("from","to",message,time) VALUES (2,1,'hi there, how are you?', now() - interval '2 hours'),(1,2,'all good, building a new template', now() - interval '1 hour'),(2,1,'cool, show me!', now() - interval '30 minutes');
 INSERT INTO thumbs(hpid,"from","to",vote) VALUES (6,2,1,1),(6,5,1,1),(3,1,6,1);

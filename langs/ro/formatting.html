@@ -1,0 +1,116 @@
+<h2>Formatare</h2>
+<p>Mesajele se scriu în <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>, plus câteva taguri NERDZ. În stânga ce scrii, în dreapta ce obții.</p>
+<h3>Text</h3>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+**îngroșat**, *cursiv*, ~~tăiat~~
+<u>subliniat</u>, <small>mic</small>, <big>mare</big>
+</nerdz-example>
+<nerdz-example>
+Primul rând
+al doilea rând
+
+Un paragraf nou
+</nerdz-example>
+<nerdz-example>
+# Titlu
+## Subtitlu
+</nerdz-example>
+</table>
+<h3>Linkuri și imagini</h3>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+[NERDZ](https://www.nerdz.eu/)
+https://www.nerdz.eu/ devine singur un link
+</nerdz-example>
+<nerdz-example>
+![logoul](https://www.nerdz.eu/static/images/N.png)
+</nerdz-example>
+</table>
+<h3>Mențiuni și hashtaguri</h3>
+<p>Utilizatorii pe care îi menționezi primesc o notificare. Un hashtag este un link către căutarea lui.</p>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+[user]nessuno[/user] a scris în [project]NERDZ[/project] despre #php
+</nerdz-example>
+</table>
+<h3>Citate, liste, tabele</h3>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+> **Eminescu:**
+> Ce e val ca valul trece.
+</nerdz-example>
+<nerdz-example>
+- unu
+- doi
+
+1. primul
+2. al doilea
+</nerdz-example>
+<nerdz-example>
+Deasupra
+
+***
+
+Dedesubt
+</nerdz-example>
+<nerdz-example>
+| Limbaj | An   |
+|--------|------|
+| C      | 1972 |
+| Go     | 2009 |
+</nerdz-example>
+</table>
+<h3>Cod</h3>
+<p>Limbajul de după <code>```</code> este și un hashtag al postării.</p>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+Rulează mai întâi `make test`
+</nerdz-example>
+<nerdz-example>
+```php
+<?php
+echo "Salut, NERDZ";
+```
+</nerdz-example>
+</table>
+<h3>Spoilere</h3>
+<p>Tagurile unui spoiler stau pe rânduri separate. Eticheta lui este și un hashtag al postării.</p>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+[spoiler]
+Era mort de la început.
+[/spoiler]
+
+[spoiler=got]
+A venit iarna.
+[/spoiler]
+</nerdz-example>
+</table>
+<h3>Formule</h3>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+[m]e^{i\pi} + 1 = 0[/m]
+
+[math]\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}[/math]
+</nerdz-example>
+</table>
+<h3>Video, muzică și postări</h3>
+<p>Un link singur pe rândul lui către unul dintre aceste site-uri devine playerul sau postarea lui: YouTube, Vimeo, Dailymotion, videoclipuri Facebook, Imgur (gifv), Twitter/X, GitHub Gist, Spotify, SoundCloud, Deezer. Orice alt link rămâne un link.</p>
+<pre>https://www.youtube.com/watch?v=…</pre>
+<h3>Caractere speciale</h3>
+<p>O bară inversă înaintea unui caracter îl arată așa cum este.</p>
+<table class="formatting">
+<tr><th>Scrii</th><th>Obții</th></tr>
+<nerdz-example>
+\*nu e cursiv\*
+\# nu e titlu
+</nerdz-example>
+</table>

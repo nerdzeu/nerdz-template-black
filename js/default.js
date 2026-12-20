@@ -18,39 +18,21 @@ $(document).ready(function() {
     N.userTagInsertTpl = "[user]${username_n}[/user]";
     N.projectTagDisplayTpl = '<li><div class="follow-list-container-home">${name_n}</li>';
     N.projectTagInsertTpl = "[user]${username_n}[/user]";
+    // the tags of NERDZ that are kept with Markdown (the Formatting guide): the rest is Markdown
     var bbCodes = {
-        list: [ "s", "user", "project", "img", "b", "cur", "small", "big", "del", "u", "gist", "youtube", "yt", "m", "math", "quote", "spoiler", "url", "video", "twitter", "music", "i", {
-            name: "url=",
-            hasParam: true,
-            useQuotes: true,
-            paramDesc: "url"
-        }, {
-            name: "code",
-            hasParam: true,
-            paramDesc: "lang"
-        }, {
-            name: "wiki",
-            hasParam: true,
-            paramDesc: "lang"
-        }, {
-            name: "quote=",
-            hasParam: true
+        list: [ "user", "project", "m", "math", {
+            name: "spoiler",
+            isBlock: true
         }, {
             name: "spoiler=",
             hasParam: true,
+            isBlock: true,
             paramDesc: "label"
         }, {
-            name: "hr",
+            name: "wat",
             isEmpty: true
         } ],
         byName: function(search) {
-            if (search === "yt" || search === "youtube") {
-                return "video";
-            } else {
-                if (search == "s") {
-                    return "del";
-                }
-            }
             for (var i = 0; i < this.list.length; i++) {
                 if (typeof this.list[i] === "object" && this.list[i].name === search || this.list[i] === search) {
                     return this.list[i];
@@ -137,7 +119,7 @@ $(document).ready(function() {
         }
         $(this).html(isNaN(nold) ? old : "0");
     });
-    var wrongPages = [ "/bbcode.php", "/terms.php", "/faq.php", "/stats.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
+    var wrongPages = [ "/formatting.php", "/terms.php", "/faq.php", "/stats.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
     if ($.inArray(location.pathname, wrongPages) != -1) {
         $("#footersearch").hide();
     }
@@ -307,7 +289,13 @@ $(document).ready(function() {
                             indch = "]";
                         }
                         what += "]";
-                        if (!bbcode.isEmpty) {
+                        if (bbcode.isBlock) {
+                            // a block: its tags on lines of their own
+                            what += "\n\n[/" + name + "]";
+                            if (!bbcode.hasParam) {
+                                indch = "\n";
+                            }
+                        } else if (!bbcode.isEmpty) {
                             what += "[/" + name + "]";
                         }
                     }
@@ -970,7 +958,7 @@ $(document).ready(function() {
             id = hcid;
         }
         var form = function(fid, id, message, prev, type) {
-            return '<form style="margin-bottom:40px" id="' + fid + '" data-' + type + '="' + id + '">' + '<textarea id="' + fid + 'abc" autofocus style="width:99%; height:125px">' + message + "</textarea><br />" + '<input type="submit" value="' + N.getLangData().EDIT + '" style="float: right; margin-top:5px" />' + '<button type="button" style="float:right; margin-top: 5px" class="preview" data-refto="#' + fid + 'abc">' + prev + "</button>" + '<button type="button" style="float:left; margin-top:5px" onclick="window.open(\'/bbcode.php\')">BBCode</button>' + "</form>";
+            return '<form style="margin-bottom:40px" id="' + fid + '" data-' + type + '="' + id + '">' + '<textarea id="' + fid + 'abc" autofocus style="width:99%; height:125px">' + message + "</textarea><br />" + '<input type="submit" value="' + N.getLangData().EDIT + '" style="float: right; margin-top:5px" />' + '<button type="button" style="float:right; margin-top: 5px" class="preview" data-refto="#' + fid + 'abc">' + prev + "</button>" + '<button type="button" style="float:left; margin-top:5px" onclick="window.open(\'/formatting.php\')">' + N.getLangData().FORMATTING + '</button>' + "</form>";
         };
 
         N.json[getParentPostType($(this))][getF](getObj, function(d) {

@@ -1,0 +1,116 @@
+<h2>Formattazione</h2>
+<p>I messaggi si scrivono in <a href="https://commonmark.org/help/" target="_blank" rel="noopener">Markdown</a>, più qualche tag di NERDZ. Qui, a sinistra quello che scrivi, a destra quello che ottieni.</p>
+<h3>Testo</h3>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+**grassetto**, *corsivo*, ~~barrato~~
+<u>sottolineato</u>, <small>piccolo</small>, <big>grande</big>
+</nerdz-example>
+<nerdz-example>
+Prima riga
+seconda riga
+
+Un nuovo paragrafo
+</nerdz-example>
+<nerdz-example>
+# Titolo
+## Sottotitolo
+</nerdz-example>
+</table>
+<h3>Link e immagini</h3>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+[NERDZ](https://www.nerdz.eu/)
+https://www.nerdz.eu/ diventa un link da solo
+</nerdz-example>
+<nerdz-example>
+![il logo](https://www.nerdz.eu/static/images/N.png)
+</nerdz-example>
+</table>
+<h3>Menzioni e hashtag</h3>
+<p>Gli utenti che menzioni ricevono una notifica. Un hashtag è un link alla sua ricerca.</p>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+[user]nessuno[/user] ha scritto in [project]NERDZ[/project] di #php
+</nerdz-example>
+</table>
+<h3>Citazioni, elenchi, tabelle</h3>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+> **Ungaretti:**
+> Si sta come d'autunno sugli alberi le foglie.
+</nerdz-example>
+<nerdz-example>
+- uno
+- due
+
+1. primo
+2. secondo
+</nerdz-example>
+<nerdz-example>
+Sopra
+
+***
+
+Sotto
+</nerdz-example>
+<nerdz-example>
+| Linguaggio | Anno |
+|------------|------|
+| C          | 1972 |
+| Go         | 2009 |
+</nerdz-example>
+</table>
+<h3>Codice</h3>
+<p>Il linguaggio dopo <code>```</code> è anche un hashtag del post.</p>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+Prima lancia `make test`
+</nerdz-example>
+<nerdz-example>
+```php
+<?php
+echo "Ciao, NERDZ";
+```
+</nerdz-example>
+</table>
+<h3>Spoiler</h3>
+<p>I tag di uno spoiler vanno su righe a sé. La sua etichetta è anche un hashtag del post.</p>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+[spoiler]
+Era morto fin dall'inizio.
+[/spoiler]
+
+[spoiler=got]
+L'inverno è arrivato.
+[/spoiler]
+</nerdz-example>
+</table>
+<h3>Formule</h3>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+[m]e^{i\pi} + 1 = 0[/m]
+
+[math]\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}[/math]
+</nerdz-example>
+</table>
+<h3>Video, musica e post</h3>
+<p>Un link da solo sulla sua riga a uno di questi siti diventa il suo lettore o il suo post: YouTube, Vimeo, Dailymotion, video di Facebook, Imgur (gifv), Twitter/X, GitHub Gist, Spotify, SoundCloud, Deezer. Ogni altro link resta un link.</p>
+<pre>https://www.youtube.com/watch?v=…</pre>
+<h3>Caratteri speciali</h3>
+<p>Una barra rovesciata prima di un carattere lo mostra così com'è.</p>
+<table class="formatting">
+<tr><th>Scrivi</th><th>Ottieni</th></tr>
+<nerdz-example>
+\*non corsivo\*
+\# non un titolo
+</nerdz-example>
+</table>
