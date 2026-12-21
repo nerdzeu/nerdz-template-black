@@ -329,6 +329,15 @@ html, #body {
     clear: both;
 }
 
+/* Markdown paragraphs: a small gap between them, none around the message (not the browser's 1em) */
+.nerdz_message p, .nerdz_comments p, .news p {
+    margin: 0 0 0.5em;
+}
+
+.nerdz_message p:last-child, .nerdz_comments p:last-child, .news p:last-child {
+    margin-bottom: 0;
+}
+
 .quote {
     background-color: #FFFDD0;
     position: static;
