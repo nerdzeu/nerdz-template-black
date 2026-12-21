@@ -17,6 +17,7 @@
 #   NERDZ_REF          nerdz.eu branch to clone (default: master)
 #   NERDZ_DOCKER_REF   nerdzeu/docker branch for the schema (default: master)
 #   NERDZ_API_REF      nerdzeu/nerdz-api branch for the migrations (default: master)
+#   NERDZ_API_SRC      use the migrations of this nerdz-api checkout instead of cloning one
 #   NERDZ_CI_DIR       work directory (default: ~/.cache/nerdz-template-ci)
 #   NERDZ_CI_PG_PORT / NERDZ_CI_PHP_PORT / NERDZ_CI_TLS_PORT  (55432 / 58080 / 58443)
 set -euo pipefail
@@ -102,17 +103,22 @@ start_postgres() {
         fi
         sleep 1
     done
-    log "loading schema (nerdzeu/docker@$DOCKER_REF), migrations (nerdzeu/nerdz-api@$API_REF) and seed"
+    log "loading schema (nerdzeu/docker@$DOCKER_REF), migrations (${NERDZ_API_SRC:-nerdzeu/nerdz-api@$API_REF}) and seed"
     curl -fsSL "https://raw.githubusercontent.com/nerdzeu/docker/$DOCKER_REF/postgres/init/create/schema.pgsql" -o "$WORK/schema.pgsql"
     # same layout as production: the schema is owned by postgres, the site connects as nerdz
     local psql=(docker exec -i "$NAME-pg" psql -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -p "$PG_PORT")
     "${psql[@]}" -U postgres -c "CREATE ROLE nerdz LOGIN PASSWORD 'nerdz'" -c "CREATE DATABASE nerdz OWNER nerdz" >/dev/null
     "${psql[@]}" -U postgres -d nerdz < "$WORK/schema.pgsql" >/dev/null
     # the schema is the base: production also has the API's migrations, which the site uses
-    rm -rf "$WORK/nerdz-api"
-    git clone -q --depth 1 --branch "$API_REF" --filter=blob:none --sparse https://github.com/nerdzeu/nerdz-api.git "$WORK/nerdz-api"
-    git -C "$WORK/nerdz-api" sparse-checkout set db/migrations
-    for migration in "$WORK"/nerdz-api/db/migrations/*.sql; do
+    local api="$WORK/nerdz-api"
+    if [ -n "${NERDZ_API_SRC:-}" ]; then
+        api=$(cd "$NERDZ_API_SRC" && pwd)
+    else
+        rm -rf "$api"
+        git clone -q --depth 1 --branch "$API_REF" --filter=blob:none --sparse https://github.com/nerdzeu/nerdz-api.git "$api"
+        git -C "$api" sparse-checkout set db/migrations
+    fi
+    for migration in "$api"/db/migrations/*.sql; do
         "${psql[@]}" -U postgres -d nerdz < "$migration" >/dev/null
     done
     "${psql[@]}" -U postgres -d nerdz -c "GRANT ALL ON SCHEMA public TO nerdz" \
