@@ -312,6 +312,24 @@ html, #body {
     overflow: hidden;
 }
 
+/* search results: the comments of the post that match */
+.matched-comments {
+    width: 65%;
+    margin: 1% 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.matched-comment {
+    border-left: 4px solid #FB3;
+    padding-left: 6px;
+    margin-bottom: 6px;
+}
+
+.matched-comment .nerdz_comments {
+    margin-bottom: 0;
+}
+
 .news {
     clear: left;
     color: #fff;

@@ -100,6 +100,19 @@
     </div>
     <div>
         <script>var lnk{$value.hpid_n} = "/{$value.to4link_n}{$value.pid_n}";</script>
+        {if="!empty($value.matchedcomments_a)"}
+        <ul class="matched-comments" aria-label="{$matching_comments}">
+            {loop="value.matchedcomments_a"}
+            <li class="matched-comment">
+                <div class="nerdz_from">
+                    <a href="/{$value.from4link_n}">{$value.from_n}</a>
+                    <div class="nerdz_date"><a href="{$value.link_n}" title="{$matching_comments}">{$value.date_n} {$value.time_n}</a></div>
+                </div>
+                <div class="nerdz_comments">{$value.message_n}</div>
+            </li>
+            {/loop}
+        </ul>
+        {/if}
         <div id="commentlist{$value.hpid_n}" style="width:65%;margin-top:1%; margin-bottom:15px"></div>
     </div>
 </div>

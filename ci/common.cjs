@@ -75,6 +75,8 @@ const PAGES = {
         "/oauth2/authorize.php",
         "/bookmarks.php",
         "/search.php?q=css",
+        "/search.php?q=%23css",
+        "/search.php?q=compile",
         "/userslist.php",
         "/projectslist.php",
         "/stats.php",
