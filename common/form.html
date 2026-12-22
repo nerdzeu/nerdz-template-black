@@ -15,6 +15,12 @@
                             <span class="rightarrow"></span>
                             <a href="/formatting.php" target="_blank" rel="noopener">{$formatting}</a>
                         </li>
+                        {if="$media_b"}
+                        <li style="display:inline-block">
+                            <span class="rightarrow"></span>
+                            <a href="#" class="media-upload" data-refto="#frmtxt">{$upload}</a>
+                        </li>
+                        {/if}
                         <li style="display:inline-block">
                             <span class="rightarrow"></span>
                             <select name="lang" style="height:16px; vertical-align:middle;font-size:11px">

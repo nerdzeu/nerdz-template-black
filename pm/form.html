@@ -19,6 +19,9 @@
                 <input type="submit" style="float:right; margin-top:5px" value="{$send}" />
                 <button type="button" style="float:right; margin-top: 5px" class="preview" data-refto="#message">{$preview}</button>
                 <button type="button" style="float:left; margin-top:5px" onclick="window.open('/formatting.php')">{$formatting}</button>
+                {if="$media_b"}
+                <button type="button" style="float:left; margin:5px 0 0 5px" class="media-upload" data-refto="#message">{$upload}</button>
+                {/if}
                 <span id="res"></span>
             </td>
         </tr>
