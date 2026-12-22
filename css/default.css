@@ -859,3 +859,23 @@ table.formatting { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
 table.formatting th, table.formatting td { border: 1px solid rgb(128 128 128 / 35%); padding: 6px 8px; text-align: left; vertical-align: top; }
 table.formatting td:first-child { width: 45%; }
 table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* --------------------------------------------------- media.php: the user's images and videos */
+.media-title { font-size: 1.4em; margin: 10px 0; }
+#media-manager.media-dragging { outline: 2px dashed #AFAFAF; outline-offset: -4px; }
+.media-drop { text-align: center; padding: 10px 0; border-bottom: 1px solid #444; margin-bottom: 10px; }
+.media-drop p { margin: 4px 0; }
+.media-status:empty { display: none; }
+.media-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.media-item { display: flex; flex-direction: column; gap: 3px; border: 1px solid #444; background-color: #000; }
+.media-item.media-deleting { opacity: .5; pointer-events: none; }
+.media-thumb { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background-color: #2A2828; color: #AFAFAF; text-align: center; }
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-state { padding: 6px; }
+.media-failed .media-state { color: #F00; }
+.media-badge { position: absolute; right: 4px; bottom: 4px; padding: 1px 5px; background-color: rgb(0 0 0 / 75%); color: #FFF; font-size: .9em; }
+.media-meta { display: flex; flex-direction: column; padding: 0 6px; font-size: .9em; color: #AFAFAF; }
+.media-actions { display: flex; justify-content: space-between; padding: 0 6px 6px; }
+.media-actions button { background: none; border: 0; color: #AFAFAF; cursor: pointer; padding: 0; }
+.media-actions .media-delete { color: #F66; }
+.media-more-wrap { text-align: center; margin: 10px 0 0; }

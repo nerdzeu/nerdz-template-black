@@ -9,6 +9,9 @@
         <input type="submit" value="{$nerdz_it}" style="float: right;margin-top:5px" />
         <button type="button" style="float:right; margin-top: 5px" class="preview" data-refto="#commentto{$hpid_n}">{$preview}</button>
         <button type="button" style="float:left; margin-top:5px" onclick="window.open('/formatting.php')">{$formatting}</button>
+        {if="!empty($media_b)"}
+        <button type="button" style="float:left; margin:5px 0 0 5px" class="media-upload" data-refto="#commentto{$hpid_n}">{$upload}</button>
+        {/if}
     <div class="error"></div>
     </form>
 </div>

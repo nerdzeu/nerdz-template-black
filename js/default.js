@@ -958,7 +958,8 @@ $(document).ready(function() {
             id = hcid;
         }
         var form = function(fid, id, message, prev, type) {
-            return '<form style="margin-bottom:40px" id="' + fid + '" data-' + type + '="' + id + '">' + '<textarea id="' + fid + 'abc" autofocus style="width:99%; height:125px">' + message + "</textarea><br />" + '<input type="submit" value="' + N.getLangData().EDIT + '" style="float: right; margin-top:5px" />' + '<button type="button" style="float:right; margin-top: 5px" class="preview" data-refto="#' + fid + 'abc">' + prev + "</button>" + '<button type="button" style="float:left; margin-top:5px" onclick="window.open(\'/formatting.php\')">' + N.getLangData().FORMATTING + '</button>' + "</form>";
+            return '<form style="margin-bottom:40px" id="' + fid + '" data-' + type + '="' + id + '">' + '<textarea id="' + fid + 'abc" autofocus style="width:99%; height:125px">' + message + "</textarea><br />" + '<input type="submit" value="' + N.getLangData().EDIT + '" style="float: right; margin-top:5px" />' + '<button type="button" style="float:right; margin-top: 5px" class="preview" data-refto="#' + fid + 'abc">' + prev + "</button>" + '<button type="button" style="float:left; margin-top:5px" onclick="window.open(\'/formatting.php\')">' + N.getLangData().FORMATTING + '</button>' +
+                (N.media && N.media.enabled() ? '<button type="button" style="float:left; margin:5px 0 0 5px" class="media-upload" data-refto="#' + fid + 'abc">' + N.getLangData().UPLOAD + '</button>' : '') + "</form>";
         };
 
         N.json[getParentPostType($(this))][getF](getObj, function(d) {
