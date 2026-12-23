@@ -3,6 +3,7 @@
     <div id="footer_left">
         <div style="font-size: 7pt; margin-bottom: 5px;">
             <a href="/information.php">{$about_nerdz}</a> | <a href="/stats.php">{$stats}</a> | <a href="/terms.php">{$terms}</a>
+            {if="!empty($commit_n)"} | <span class="footer-version">{if="!empty($version_n)"}<a href="{$versionurl_n}" title="Changelog">v{$version_n}</a> · {/if}<a href="{$commiturl_n}" title="Commit">{$commit_n}</a></span>{/if}
         </div>
     </div>
     <span id="share">
