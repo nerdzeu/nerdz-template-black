@@ -1,0 +1,36 @@
+<div class="media-tab">
+    <h1 class="media-title">{$media}</h1>
+    {if="$mine_b"}
+        {if="$enabled_b"}
+        <section id="media-manager" aria-label="{$media}">
+            <p class="small">{$media_public_note}</p>
+            <div class="media-drop">
+                <p>{$media_drop} <button type="button" class="media-upload">{$upload}</button></p>
+                <p class="small">{$medialimits_n}</p>
+                <p class="media-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="media-empty" hidden>{$media_empty}</p>
+            <ul class="media-grid"></ul>
+            <p class="media-more-wrap"><button type="button" class="media-more" hidden>{$more}</button></p>
+        </section>
+        {else}
+        <p>{$media_disabled}</p>
+        {/if}
+    {elseif="empty($list_a)"}
+        <p>{$media_none_public}</p>
+    {else}
+        <ul class="media-grid">
+        {loop="list_a"}
+            <li class="media-item{if="$value.video_b"} media-video{/if}">
+                <a class="media-thumb" href="{$value.url_n}" target="_blank" rel="noopener" aria-label="{$media} {$value.date_n}">
+                    <img src="{$value.thumb_n}" alt="" loading="lazy" width="150" height="150" />
+                    {if="$value.video_b"}<span class="media-badge">{$value.duration_n}</span>{/if}
+                </a>
+                <div class="media-meta"><span>{$value.width_n}×{$value.height_n}</span><span>{$value.date_n}</span></div>
+                <div class="media-actions"><a href="{$value.post_n}">{$media_in_post}</a></div>
+            </li>
+        {/loop}
+        </ul>
+        {if="$more_url_n"}<p class="media-more-wrap"><a href="{$more_url_n}">{$more}</a></p>{/if}
+    {/if}
+</div>

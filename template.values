@@ -29,16 +29,13 @@
         } ],
         "preferences": "js/preferences.js",
         "profile": [ "js/profile.js", {
-            "lang": [ "MOTIVATION" ]
+            "lang": [ "MOTIVATION", "COPY_LINK", "COPIED", "DELETE" ]
         } ],
         "project": "js/project.js",
         "pm": "js/pm.js",
         "userslist": "js/userslist.js",
         "projectslist": "js/projectslist.js",
         "bookmarks": "js/bookmarks.js",
-        "media": [ {
-            "lang": [ "COPY_LINK", "COPIED", "DELETE" ]
-        } ],
         "reset": [ "js/reset.js", {
             "lang": [ "PASSWORDS_DO_NOT_MATCH" ]
         } ],
