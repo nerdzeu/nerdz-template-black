@@ -44,6 +44,11 @@
             </table>
             <hr />
         {/if}
+            <div class="media-link">
+                <span class="rightarrow"></span>
+                <a href="/{$username4link_n}media">{$media}: {$mediacount_n}</a>
+            </div>
+            <hr />
             <div class="title">{$about_me}</div><br />
             <span class="light">{$username}:<br /></span>
             <span id="username">{$username_n}</span><br /><br />
@@ -57,8 +62,6 @@
             {$comments}: <span style="color:#{if="$karmacomments_n > 0"}0f0{else}{if="$karmacomments_n == 0"}fff{else}f00{/if}{/if}">{$karmacomments_n}</span><br />
             Post: <span style="color:#{if="$karmaposts_n > 0"}0f0{else}{if="$karmaposts_n == 0"}fff{else}f00{/if}{/if}">{$karmaposts_n}</span><br />
             <hr />
-            <span class="rightarrow"></span>
-            <a href="/{$username4link_n}media">{$media}</a><br />
             <span class="rightarrow"></span>
             <a href="/{$username4link_n}interactions">{$interactions}</a><br />
 

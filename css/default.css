@@ -879,3 +879,4 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
 .media-actions button { background: none; border: 0; color: #AFAFAF; cursor: pointer; padding: 0; }
 .media-actions .media-delete { color: #F66; }
 .media-more-wrap { text-align: center; margin: 10px 0 0; }
+.media-link { font-size: 1.1em; font-weight: bold; margin: 4px 0; }
