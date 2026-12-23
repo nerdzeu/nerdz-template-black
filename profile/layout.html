@@ -108,6 +108,7 @@
             <span class="light">Platform:</span><br />{$useragent_a.platform} {$useragent_a.platver}<br />
             <br /><br />
         </div>
+        {if="!empty($commit_n)"}{include="common/version"}{/if}
     </aside>
     <main id="center_col" class="page">
     {if="$canwrite_b"}
