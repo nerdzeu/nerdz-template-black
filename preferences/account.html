@@ -83,6 +83,18 @@
         </tr>
         <tr>
             <td>
+                {$announcements_email}
+                <p class="small">
+                    {$announcements_email_hint}
+                </p>
+            </td>
+            <td>
+                <input type="hidden" name="announcements_field" value="1" />
+                <input type="checkbox" name="announcements" value="1" aria-label="{$announcements_email}"{if="!empty($announcements_b)"} checked{/if} />
+            </td>
+        </tr>
+        <tr>
+            <td>
                 {$password}
                 <p class="small">
                     {$leave_empty_pass}

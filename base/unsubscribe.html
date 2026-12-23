@@ -1,0 +1,21 @@
+<div id="main">
+    <br /><br />
+    <aside id="left_col" aria-label="{$menu}">
+    <p>
+        {$unsubscribe_title}
+    </p>
+    </aside>
+    <main id="center_col">
+        <p>{$unsubscribedescr_n}</p>
+        {if="$unsubscribeid_n"}
+        <form id="unsubscribefrm">
+            <input type="hidden" name="id" value="{$unsubscribeid_n}" />
+            <input type="hidden" name="tok" value="{$unsubscribetoken_n}" />
+            <input type="submit" value="{$unsubscribe_confirm}" />
+        </form>
+        {/if}
+    </main>
+    <aside id="right_col" aria-label="{$sidebar}">
+        <div class="error" id="error" role="status"></div>
+    </aside>
+</div>
