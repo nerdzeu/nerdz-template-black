@@ -880,3 +880,10 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
 .media-actions .media-delete { color: #F66; }
 .media-more-wrap { text-align: center; margin: 10px 0 0; }
 .media-link { font-size: 1.1em; font-weight: bold; margin: 4px 0; }
+
+/* the version and the commit that run (the footer's), at the bottom of the side columns:
+   the infinite scroll keeps the footer out of reach */
+.side-version {
+    font-size: 85%;
+    margin: 12px 0;
+}
