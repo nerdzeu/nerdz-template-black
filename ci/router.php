@@ -27,7 +27,7 @@ $route = function ($script, $param, $m) use ($root, $qs) {
     return true;
 };
 
-if (preg_match('#^/(.+?)\.(\d+|friends|followers|following|interactions)?$#', $uri, $m)) {
+if (preg_match('#^/(.+?)\.(\d+|friends|followers|following|interactions|media)?$#', $uri, $m)) {
     return $route('profile.php', 'id', $m);
 }
 if (preg_match('#^/(.+?):(\d+|followers|members|interactions)?$#', $uri, $m)) {

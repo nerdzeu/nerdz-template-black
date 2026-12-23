@@ -860,7 +860,7 @@ table.formatting th, table.formatting td { border: 1px solid rgb(128 128 128 / 3
 table.formatting td:first-child { width: 45%; }
 table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* --------------------------------------------------- media.php: the user's images and videos */
+/* --------------------------------------------------- /user.media: the user's images and videos */
 .media-title { font-size: 1.4em; margin: 10px 0; }
 #media-manager.media-dragging { outline: 2px dashed #AFAFAF; outline-offset: -4px; }
 .media-drop { text-align: center; padding: 10px 0; border-bottom: 1px solid #444; margin-bottom: 10px; }

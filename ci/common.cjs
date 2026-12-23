@@ -57,6 +57,7 @@ const PAGES = {
         "/rank.php",
         "/formatting.php",
         "/tester.",
+        "/tester.media",
         "/compilers:"
     ],
     user: [
@@ -74,7 +75,8 @@ const PAGES = {
         "/application.php",
         "/oauth2/authorize.php",
         "/bookmarks.php",
-        "/media.php",
+        "/tester.media",
+        "/ada.media",
         "/search.php?q=css",
         "/search.php?q=%23css",
         "/search.php?q=compile",
