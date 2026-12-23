@@ -23,7 +23,7 @@
         {loop="list_a"}
             <li class="media-item{if="$value.video_b"} media-video{/if}">
                 <a class="media-thumb" href="{$value.url_n}" target="_blank" rel="noopener" aria-label="{$media} {$value.date_n}">
-                    <img src="{$value.thumb_n}" alt="" loading="lazy" width="150" height="150" />
+                    <img src="{$value.thumb_n}#" alt="" loading="lazy" width="150" height="150" />
                     {if="$value.video_b"}<span class="media-badge">{$value.duration_n}</span>{/if}
                 </a>
                 <div class="media-meta"><span>{$value.width_n}×{$value.height_n}</span><span>{$value.date_n}</span></div>
