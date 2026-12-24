@@ -16,7 +16,7 @@
             </time>
             <span class="thumbs">
                 &nbsp;|&nbsp;              
-                <span class='thumbs-counter{if="$thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$thumbs_n > 0"}+{/if}{$thumbs_n}</span>
+                <button type="button" title="{$votes_who}" class='thumbs-counter{if="$thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$thumbs_n > 0"}+{/if}{$thumbs_n}</button>
                 &nbsp;&nbsp;
                 <span class="nerdz_thumbs" data-refto="{$hpid_n}">
                     <a class='vote up{if="$uthumb_n == 1"} voted{/if}'>&#9650;</a>&nbsp;&nbsp;

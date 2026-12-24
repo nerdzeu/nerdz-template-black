@@ -921,3 +921,20 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
 .reaction-choose:hover, .reaction-choose:focus-visible { background-color: #2A2828; }
 .reaction-choose img { display: block; width: auto; height: 22px; max-width: 100%; object-fit: contain; }
 .reaction-delete { position: absolute; top: 0; right: 0; width: 14px; height: 14px; margin: 0; padding: 0; border: 0; background: #2A2828; color: #F66; font-size: 12px; line-height: 1; cursor: pointer; }
+.reaction-inline { width: auto; height: 1.6em; max-width: 5em; margin: 0; vertical-align: middle; object-fit: contain; } /* :name: in a message */
+
+/* --------------------------------------------------- who voted (N.votes in the site's jclass.js) */
+button.thumbs-counter { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+button.thumbs-counter:hover { text-decoration: underline; }
+button.nerdz_thumbsNumPos { color: #86DC33; }
+button.nerdz_thumbsNumNeg { color: #F30; }
+.votes-dialog { box-sizing: border-box; width: 280px; max-width: calc(100vw - 32px); max-height: 70vh; margin: auto; padding: 10px; border: 1px solid #444; background-color: #000; color: #AFAFAF; font-size: 12px; }
+.votes-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+.votes-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.votes-close { margin: 0; padding: 0 6px; border: 0; background: none; color: #AFAFAF; font-size: 18px; line-height: 1; cursor: pointer; }
+.votes-dialog p { margin: 0; }
+.votes-dialog ul { margin: 0; padding: 0; list-style: none; }
+.votes-dialog li { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
+.votes-dialog li a { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.votes-dialog .up { color: #86DC33; }
+.votes-dialog .down { color: #F30; }

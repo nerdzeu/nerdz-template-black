@@ -110,7 +110,7 @@ $(document).ready(function() {
                 }
                 e.preventDefault();
                 var href = $(this).attr("href");
-                if (href == window.location.pathname + window.location.hash) {
+                if (href == window.location.pathname + window.location.search + window.location.hash) {
                     location.reload();
                 } else {
                     location.href = href;
@@ -354,7 +354,7 @@ $(document).ready(function() {
                 remoteFilter: window.interactiveRemoteFilter("projects"),
                 beforeInsert: window.interactiveBeforeInsert("projects")
             }
-        }).on("inserted.atwho", function(e, $li) {
+        }).atwho(N.reactions.atwho).on("inserted.atwho", function(e, $li) {
             var str = $li.data("final"), $me = $(this), pos = $me.caret("pos"), v = $me.val(), index;
             $me.val(v.substr(0, pos - 1) + v.substr(pos));
             if (!$li.data("final")) {
