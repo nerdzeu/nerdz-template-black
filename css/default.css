@@ -887,3 +887,12 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
     font-size: 85%;
     margin: 12px 0;
 }
+
+/* the user's profile picture, on their own profile and in the settings: N.media (the core's
+   jclass.js) handles its buttons */
+.avatar-box { position: relative; }
+.avatar-edit { position: absolute; right: 4px; top: 4px; padding: 4px 6px; cursor: pointer; line-height: 0; }
+.avatar-menu { margin: 4px 0; }
+.avatar-menu button { display: block; width: 100%; margin-bottom: 4px; }
+.avatar-menu[hidden], .avatar-remove[hidden], .avatar-menu .avatar-remove[hidden], .avatar-status:empty { display: none; }
+.avatar-settings { display: flex; gap: 16px; align-items: center; cursor: auto; }
