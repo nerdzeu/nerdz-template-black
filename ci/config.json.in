@@ -20,6 +20,7 @@
   "ISSUE_GIT_KEY": "",
   "CAMO_KEY": "ci-not-a-secret",
   "MEDIA_HOST": "media.local.nerdz.eu",
+  "MEDIA_URL": "https://i.nerdz.eu",
   "TRUSTED_PROXIES": [],
   "API_URL": "https://api.local.nerdz.eu"
 }

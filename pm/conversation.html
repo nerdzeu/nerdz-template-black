@@ -15,7 +15,9 @@
                 {/if}
            </time>
         </span>
+        {if="isset($value.thumbs_n)"}<span class="thumbs"><span class="thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}">{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span> <span class="nerdz_thumbs pm" data-refto="{$value.pmid_n}"><a class="vote up{if="$value.uthumb_n == 1"} voted{/if}" title="+1">&#9650;</a> <a class="vote down{if="$value.uthumb_n == -1"} voted{/if}" title="-1">&#9660;</a></span></span>{/if}
         <div class="nerdz_message" style="border: 1pt solid #FFF">{$value.message_n}</div>
+        {if="!empty($value.reactions_n)"}{$value.reactions_n}{/if}
     </div>
 {/loop}
 {if="$showform_b"}
