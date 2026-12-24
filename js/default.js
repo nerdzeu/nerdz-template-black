@@ -14,7 +14,7 @@ $(document).ready(function() {
             submit.trigger("focus");
         }
     });
-    N.userTagDisplayTpl = '<li><img alt="${username_n}" class="gravatar-home" src="${gravatarurl_n}&amp;s=32" height="32" width="32"><div class="follow-list-container-home">${username_n}</div></li>';
+    N.userTagDisplayTpl = '<li><img alt="${username_n}" class="gravatar-home" src="${avatar64_n}" height="32" width="32"><div class="follow-list-container-home">${username_n}</div></li>';
     N.userTagInsertTpl = "[user]${username_n}[/user]";
     N.projectTagDisplayTpl = '<li><div class="follow-list-container-home">${name_n}</li>';
     N.projectTagInsertTpl = "[user]${username_n}[/user]";

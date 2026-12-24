@@ -1,6 +1,19 @@
 <hr />
 <div>{$profile_descr}</div>
 <hr />
+{if="!empty($canchangeavatar_b)"}<div class="avatar-box avatar-settings">
+    <img src="{$avatar256_n}#" alt="{$avatar}" width="128" height="128" />
+    <div>
+        <b>{$avatar}</b>
+        <p>
+            <button type="button" class="avatar-upload">{$avatar_change}</button>
+            <button type="button" class="avatar-remove"{if="$avatardefault_b"} hidden{/if}>{$avatar_remove}</button>
+            <span class="avatar-status" role="status"></span>
+        </p>
+        <p class="small">{$avatarhint_n}</p>
+    </div>
+</div>
+<hr />{/if}
 <form id="edprofrm">
 <table class="intable">
     <tr>
