@@ -898,7 +898,7 @@ table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere
 .avatar-settings { display: flex; gap: 16px; align-items: center; cursor: auto; }
 
 /* --------------------------------------------------- the reactions (N.reactions in the site's jclass.js) */
-.reactions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 4px 0 2px; }
+.reactions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 4px; } /* room to tap them: 24px from the center of a link nearby */
 .nerdz_comments + .reactions, .nerdz_message + .reactions { margin-top: -4px; } /* the box above has its own margin */
 .nerdz_comments + .reactions { margin-left: 30px; } /* under the text, not under the avatar */
 .reaction, .reaction-add { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 22px; margin: 0; padding: 0 5px; border: 1px solid #444; border-radius: 4px; background: #2A2828; color: #AFAFAF; font: inherit; font-size: 11px; line-height: 1; cursor: pointer; }
