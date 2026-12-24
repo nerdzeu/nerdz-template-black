@@ -19,6 +19,8 @@
         {$you_are_the_new_owner_of}&nbsp;<a href="/{$value.to4link_n}">{$value.to_n}</a>
     {elseif="$value.type_n == 'new_mention_on_profile_post' || $value.type_n == 'new_mention_on_project_post'"}
         <a href="/{$value.from4link_n}">{$value.from_n}</a> {$mentioned_you_on} <a href="/{$value.to4link_n}">{$value.to_n} [{$value.pid_n}]</a>
+    {elseif="!empty($value.text_n)"}
+        {if="!empty($value.from_n)"}<a href="/{$value.from4link_n}">{$value.from_n}</a> {/if}<a class="notref" href="/{$value.link_n}">{$value.text_n}</a>{if="!empty($value.pid_n)"} - {$value.to_n} [{$value.pid_n}]{/if}
     {/if}
     </div>
 {/loop}

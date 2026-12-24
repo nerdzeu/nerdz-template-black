@@ -55,13 +55,16 @@ INSERT INTO comments("from","to",hpid,message,time) VALUES
 > hello world
 
 hello to you', now() - interval '90 minutes'),
- (1,1,6,'thanks [user]ada[/user]', now() - interval '80 minutes'),
+ (1,1,6,'thanks [user]ada[/user] :heart:', now() - interval '80 minutes'),
  (6,6,3,'compiles fine', now() - interval '23 hours');
 
 INSERT INTO groups_posts("from","to",message,time) VALUES (1,1,'Welcome to the **compilers** project. #compilers', now() - interval '5 hours');
 INSERT INTO groups_comments("from","to",hpid,message,time) VALUES (2,1,1,'first!', now() - interval '4 hours');
 INSERT INTO pms("from","to",message,time) VALUES (2,1,'hi there, how are you?', now() - interval '2 hours'),(1,2,'all good, building a new template', now() - interval '1 hour'),(2,1,'cool, show me!', now() - interval '30 minutes');
 INSERT INTO thumbs(hpid,"from","to",vote) VALUES (6,2,1,1),(6,5,1,1),(3,1,6,1);
+-- the fifth vote of the post is a notification
+INSERT INTO thumbs(hpid,"from","to",vote) VALUES (6,3,1,1),(6,6,1,1),(6,7,1,-1);
+INSERT INTO reactions(hpid,"from",reaction) SELECT 6, 5, id FROM reaction_images WHERE name = 'heart';
 INSERT INTO bookmarks(hpid,"from") VALUES (3,1);
 
 -- the logged-in test user browses with this template (guests get it as template 0, see stack.sh)

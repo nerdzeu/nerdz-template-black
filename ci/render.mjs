@@ -95,9 +95,30 @@ const INTERACTIONS = {
         }
         await page.click("#notifycounter");
         await page.waitForSelector("#notify_list", { visible: true, timeout: 8000 });
+        await page.waitForFunction(() => /reacted to your post/.test(document.querySelector("#notify_list").textContent), { timeout: 8000 });
+        await page.screenshot({ path: path.join(OUT, "shots", "notifications.png") });
+        // the votes lead to who voted
+        await Promise.all([
+            page.waitForNavigation({ waitUntil: "networkidle0", timeout: 15000 }),
+            page.click('#notify_list a[href*="?votes=post"]')
+        ]);
+        await page.waitForSelector(".votes-dialog li", { timeout: 8000 });
     },
     "user /tester.2 1440": async (page) => {
         await page.waitForSelector("#postlist .singlecomment", { timeout: 8000 });
+        await page.waitForSelector("#postlist .singlecomment img.reaction-inline[alt=':heart:']", { timeout: 3000 });
+        // who voted
+        await page.click("#postlist .thumbs-counter");
+        await page.waitForFunction(() => document.querySelectorAll(".votes-dialog li").length === 5, { timeout: 5000 });
+        await page.screenshot({ path: path.join(OUT, "shots", "votes.png") });
+        await page.click(".votes-dialog .votes-close");
+        await page.waitForFunction(() => !document.querySelector(".votes-dialog"), { timeout: 3000 });
+        // :name completes the name of a reaction
+        await page.type("#postlist textarea", "wow :hear");
+        await page.waitForSelector(".atwho-view li img.reaction-inline", { visible: true, timeout: 5000 });
+        await page.screenshot({ path: path.join(OUT, "shots", "complete.png") });
+        await page.keyboard.press("Enter");
+        await page.waitForFunction(() => /^wow :heart:\s*$/.test(document.querySelector("#postlist textarea").value), { timeout: 3000 });
     },
     "user /pm.php 1440": async (page) => {
         await page.click("#inbox");
