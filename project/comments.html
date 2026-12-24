@@ -49,6 +49,7 @@
     <div class="nerdz_comments" style="width:auto">
         {$value.message_n}
     </div>
+    {if="!empty($value.reactions_n)"}{$value.reactions_n}{/if}
     <script>$("#nd{$value.uid_n}{$value.hcid_n}").attr("href",(typeof(lnk{$hpid_n})=="undefined"?document.location.pathname:lnk{$hpid_n})+"#{$value.uid_n}");</script>
 </div>
 {/loop}

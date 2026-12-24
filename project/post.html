@@ -70,6 +70,7 @@
             {/if}
             {$message_n}
         </div>
+        {if="!empty($reactions_n)"}{$reactions_n}{/if}
         <div style="clear:both; padding-top: 5px" class="small">
             <a class="showcomments" style="width:60%" data-hpid="{$hpid_n}" data-refto="commentlist{$hpid_n}">
                 {$comments} ({$postcomments_n})
