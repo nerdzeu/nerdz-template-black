@@ -583,6 +583,30 @@ pre {
     vertical-align: -0.5em;
 }
 
+/* online, and on what: N.presence sets the classes of the item (online, mobile, desktop) live */
+#rightmenu .follow-list-item-home:not(.online) .follow-list-title-home {
+    color: #AFAFAF;
+}
+
+.on-mobile, .on-desktop {
+    width: 13px;
+    height: 13px;
+    color: #AFAFAF;
+    vertical-align: middle;
+}
+
+.follow-list-item-home .presence {
+    vertical-align: -0.6em;
+}
+
+.follow-list-item-home .on-mobile, .follow-list-item-home .on-desktop {
+    display: none;
+}
+
+.follow-list-item-home.mobile .on-mobile, .follow-list-item-home.desktop .on-desktop {
+    display: inline-block;
+}
+
 .gravatar, .gravatar-home {
     float: left;
     display: block;
