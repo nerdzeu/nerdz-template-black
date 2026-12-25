@@ -4,6 +4,16 @@
 {elseif="$type_n == 'list'"}{$users_list}
 {elseif="$type_n == 'members'"}{$members}
 {/if} &nbsp;({$displayedusers_n}/{$totalusers_n})</h1>
+{if="$type_n == 'list'"}
+<div class="list-filters">{loop="shows_a"}<a href="{$value.url_n}"{if="$value.active_b"} class="active"{/if}>{$value.name_n}</a> {/loop}</div>
+<div class="list-filters">{loop="sorts_a"}<a href="{$value.url_n}"{if="$value.active_b"} class="active"{/if}>{$value.name_n}</a> {/loop}</div>
+<form class="list-search" action="/userslist.php" role="search">
+    {if="$show_n != ''"}<input type="hidden" name="show" value="{$show_n}" />{/if}
+    {if="$sort_n != ''"}<input type="hidden" name="sort" value="{$sort_n}" />{/if}
+    <input type="search" name="q" value="{$q_n}" placeholder="{$username}" aria-label="{$search}" />
+    <button type="submit">{$search}</button>
+</form>
+{/if}
 <ol class="follow-list">
 {loop="list_a"}
     <li class="follow-list-item">
@@ -14,6 +24,7 @@
             <a href="/{$value.username4link_n}" class="follow-list-title">
                 {$value.username_n}
             </a>
+            {if="$value.online_b"}<span class="online-dot" title="{$online}"></span>{/if}{if="$value.desktop_b"}<span class="on-desktop" role="img" title="{$online_desktop}" aria-label="{$online_desktop}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></span>{/if}{if="$value.mobile_b"}<span class="on-mobile" role="img" title="{$online_mobile}" aria-label="{$online_mobile}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>{/if}
             <div class="light">
                 {$value.name_n} {$value.surname_n}<br />
                 {if="$type_n == 'friends'"}{$friends_since}
@@ -34,6 +45,15 @@
     </li>
 {/loop}
 </ol>
+{if="$type_n == 'list'"}
+    {if="$pages_n > 1"}
+        <div style="overflow:hidden; text-align:center; margin: 10px 5%">
+            {if="!empty($prev_url_n)"}<a style="float:left" href="{$prev_url_n}" rel="prev">&lt;&lt;&lt;</a>{/if}
+            {if="!empty($next_url_n)"}<a style="float:right" href="{$next_url_n}" rel="next">&gt;&gt;&gt;</a>{/if}
+            {$page_n} / {$pages_n}
+        </div>
+    {/if}
+{else}
 {if="!empty($prev_url_n)"}
 <div style="float:left;margin: auto auto 5% 5%">
     <a href="{$prev_url_n}">&lt;&lt;&lt;</a>
@@ -43,5 +63,6 @@
 <div style="float:right;margin: auto 5% 5% auto">
     <a href="{$next_url_n}">&gt;&gt;&gt;</a>
 </div>
+{/if}
 {/if}
 <br /><br />
