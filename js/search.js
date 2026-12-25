@@ -52,7 +52,9 @@ $(document).ready(function() {
     $(window).scroll(function() {
         if ($(this).scrollTop() + 200 >= $(document).height() - $(this).height()) {
             var num = 10;
-            var hpid = plist.find("div[id^='post']").last().data("hpid");
+            var $post = plist.find("div[id^='post']").last();
+            // the list can have posts of users and of projects, with separate ids: hpid needs its kind
+            var hpid = $post.data("hpid"), kind = $post.data("type");
             var append = '<h3 id="' + tmpDivId + '">' + N.getLangData().LOADING + "...</h3>";
             if (load && !$("#" + tmpDivId).length) {
                 plist.append(append);
@@ -61,7 +63,7 @@ $(document).ready(function() {
                 load = false;
                 if (type == "project") {
                     if (loc == "home") {
-                        N.html.search.globalProjectPostsBeforeHpid(num, st, hpid, manageScrollResponse);
+                        N.html.search.globalProjectPostsBeforeHpid(num, st, hpid, manageScrollResponse, kind);
                     } else {
                         if (loc == "project") {
                             N.html.search.specificProjectPostsBeforeHpid(num, st, id, hpid, manageScrollResponse);
@@ -70,14 +72,14 @@ $(document).ready(function() {
                 } else {
                     if (type == "profile") {
                         if (loc == "home") {
-                            N.html.search.globalProfilePostsBeforeHpid(num, st, hpid, manageScrollResponse);
+                            N.html.search.globalProfilePostsBeforeHpid(num, st, hpid, manageScrollResponse, kind);
                         } else {
                             if (loc == "profile") {
                                 N.html.search.specificProfilePostsBeforeHpid(num, st, id, hpid, manageScrollResponse);
                             }
                         }
                     } else {
-                        N.html.search.globalPostsBeforeHpid(num, st, hpid, manageScrollResponse);
+                        N.html.search.globalPostsBeforeHpid(num, st, hpid, manageScrollResponse, kind);
                     }
                 }
             }
