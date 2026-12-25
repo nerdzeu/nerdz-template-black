@@ -114,20 +114,24 @@
     {if="!empty($followed_a)"}
         <div class="title" style="overflow:hidden">
             <span style="vertical-align:middle"><a href="/{$myusername4link_n}following" style="color:#000">{$you_follow}</a></span><br />
-            <span style="font-style: italic;vertical-align:middle" class="small">[{$followedonlinetot_n}/{$followedtot_n}]</span>
+            <span style="font-style: italic;vertical-align:middle" class="small">[<span class="presence-count">{$followedonlinetot_n}</span>/{$followedtot_n}]</span>
         </div>
         <br />
         <div id="rightmenu">
-            <ol class="follow-list-home">
+            <ol class="follow-list-home presence-list">
             {loop="followed_a"}
-                <li class="follow-list-item-home" {if="!$counter1"}style="margin-top:0"{/if}>
+                <li class="follow-list-item-home{if="$value.online_b"} online{/if}{if="$value.mobile_b"} mobile{/if}{if="$value.desktop_b"} desktop{/if}" data-id="{$value.id_n}" data-username="{$value.username_n}">
                     <a href="/{$value.username4link_n}">
                         <img alt="{$value.username_n}" class="gravatar-home" src="images/default-avatar.png" data-src="{$value.avatar64_n}#" height="32" width="32">
                     </a>
                     <div class="follow-list-container-home">
-                        <a href="/{$value.username4link_n}" class="follow-list-title-home"{if="!$value.online_b"} style="color: #AFAFAF"{/if}>
+                        <a href="/{$value.username4link_n}" class="follow-list-title-home">
                             {$value.username_n}
                         </a>
+                        <span class="presence">
+                            <span class="on-desktop" role="img" title="{$online_desktop}" aria-label="{$online_desktop}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></span>
+                            <span class="on-mobile" role="img" title="{$online_mobile}" aria-label="{$online_mobile}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
+                        </span>
                         {if="$value.birthday_b"}
                             <img src="images/gift.gif" alt="gift" style="float: right" width="12" height="12" />
                         {/if}
