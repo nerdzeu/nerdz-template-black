@@ -16,5 +16,13 @@
         </tr>
     {/loop}
     </table>
+
+    {if="$pages_n > 1"}
+        <div style="overflow:hidden; text-align:center; margin: 10px 5%">
+            {if="!empty($prev_url_n)"}<a style="float:left" href="{$prev_url_n}" rel="prev">&lt;&lt;&lt;</a>{/if}
+            {if="!empty($next_url_n)"}<a style="float:right" href="{$next_url_n}" rel="next">&gt;&gt;&gt;</a>{/if}
+            {$page_n} / {$pages_n}
+        </div>
+    {/if}
     <br /><br /><br />
 </main>

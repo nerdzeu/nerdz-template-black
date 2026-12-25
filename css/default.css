@@ -607,6 +607,29 @@ pre {
     display: inline-block;
 }
 
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: #0F0;
+}
+
+.list-filters, .list-search {
+    margin: 8px 0;
+    text-align: center;
+}
+
+.list-filters a {
+    margin: 0 6px;
+}
+
+.list-filters a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
 .gravatar, .gravatar-home {
     float: left;
     display: block;

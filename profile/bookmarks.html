@@ -1,5 +1,7 @@
 <div id="left_col">&nbsp;</div>
 <main id="center_col" data-type="{if="$project_b"}project{else}profile{/if}">
+    <div class="list-filters"><a href="/bookmarks.php"{if="!$project_b"} class="active"{/if}>{$profiles}</a>
+        <a href="/bookmarks.php?project=1"{if="$project_b"} class="active"{/if}>{$projects}</a></div>
     <table style="margin: auto" class="page">
         <tr style="cursor: pointer">
             <th scope="col" style="width:10%" style="cursor: default">{$url}</th>
@@ -26,14 +28,11 @@
     {/loop}
     </table>
 
-    {if="!empty($prev_url_n)"}
-        <div style="float:left; margin-left:5%">
-            <a href="{$prev_url_n}">&lt;&lt;&lt;</a>
-        </div>
-    {/if}
-    {if="!empty($next_url_n)"}
-        <div style="float:right; margin-right:5%">
-            <a href="{$next_url_n}">&gt;&gt;&gt;</a>
+    {if="$pages_n > 1"}
+        <div style="overflow:hidden; text-align:center; margin: 10px 5%">
+            {if="!empty($prev_url_n)"}<a style="float:left" href="{$prev_url_n}" rel="prev">&lt;&lt;&lt;</a>{/if}
+            {if="!empty($next_url_n)"}<a style="float:right" href="{$next_url_n}" rel="next">&gt;&gt;&gt;</a>{/if}
+            {$page_n} / {$pages_n}
         </div>
     {/if}
 
