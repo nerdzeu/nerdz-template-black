@@ -9,8 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       nerdz_ref:
-        description: nerdz.eu branch to test the template against
-        default: master
+        description: nerdz.eu branch to test the template against (default - the one with the same name, or master)
 
 permissions:
   contents: read
@@ -36,7 +35,9 @@ jobs:
       - name: ci/check.sh (lint, render, HTML validation, Lighthouse)
         run: ci/check.sh
         env:
-          NERDZ_REF: ${{ inputs.nerdz_ref || 'master' }}
+          # empty: the branch with the same name of this one, or master (ci/stack.sh)
+          NERDZ_REF: ${{ inputs.nerdz_ref }}
+          NERDZ_BRANCH: ${{ github.head_ref || github.ref_name }}
           CHROME_PATH: /usr/bin/google-chrome
 
       - name: Upload screenshots, HTML and Lighthouse reports

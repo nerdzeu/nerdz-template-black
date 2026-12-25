@@ -14,9 +14,12 @@
 #
 # Settings (environment):
 #   NERDZ_SRC          use this nerdz.eu checkout instead of cloning one
-#   NERDZ_REF          nerdz.eu branch to clone (default: master)
+#   NERDZ_BRANCH       the branch under test (the CI sets it): the changes that need each other are
+#                      in branches with the same name, so nerdz.eu and nerdz-api are taken from
+#                      theirs when they have it and it is not merged yet, or else from master
+#   NERDZ_REF          nerdz.eu branch to clone (default: see NERDZ_BRANCH)
 #   NERDZ_DOCKER_REF   nerdzeu/docker branch for the schema (default: master)
-#   NERDZ_API_REF      nerdzeu/nerdz-api branch for the migrations (default: master)
+#   NERDZ_API_REF      nerdzeu/nerdz-api branch for the migrations (default: see NERDZ_BRANCH)
 #   NERDZ_API_SRC      use the migrations of this nerdz-api checkout instead of cloning one
 #   NERDZ_CI_DIR       work directory (default: ~/.cache/nerdz-template-ci)
 #   NERDZ_CI_PG_PORT / NERDZ_CI_PHP_PORT / NERDZ_CI_TLS_PORT  (55432 / 58080 / 58443)
@@ -28,9 +31,10 @@ WORK=${NERDZ_CI_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/nerdz-template-ci}
 PG_PORT=${NERDZ_CI_PG_PORT:-55432}
 PHP_PORT=${NERDZ_CI_PHP_PORT:-58080}
 TLS_PORT=${NERDZ_CI_TLS_PORT:-58443}
-NERDZ_REF=${NERDZ_REF:-master}
+NERDZ_REF=${NERDZ_REF:-}
 DOCKER_REF=${NERDZ_DOCKER_REF:-master}
-API_REF=${NERDZ_API_REF:-master}
+API_REF=${NERDZ_API_REF:-}
+BRANCH=${NERDZ_BRANCH:-master}
 PHP_IMAGE=${NERDZ_PHP_IMAGE:-nerdzeu/docker-php:1.3.0}
 PG_IMAGE=postgres:18.7-trixie
 CADDY_IMAGE=caddy:2
@@ -43,12 +47,27 @@ down() {
     docker rm -f "$NAME-pg" "$NAME-php" "$NAME-tls" >/dev/null 2>&1 || true
 }
 
+# the branch of a repository of nerdzeu to test with: $BRANCH if it is there and not merged, or master
+ref_of() {
+    local url="https://github.com/nerdzeu/$1.git" tmp ref=master
+    if [ "$BRANCH" != master ] && git ls-remote -q --exit-code "$url" "refs/heads/$BRANCH" >/dev/null; then
+        tmp=$(mktemp -d)
+        git init -q --bare "$tmp"
+        # only the commits: enough to know whether the branch is in master
+        git -C "$tmp" fetch -q --filter=tree:0 "$url" refs/heads/master:refs/heads/master "refs/heads/$BRANCH:refs/heads/tested"
+        git -C "$tmp" merge-base --is-ancestor tested master || ref=$BRANCH
+        rm -rf "$tmp"
+    fi
+    echo "$ref"
+}
+
 source_tree() {
     if [ -n "${NERDZ_SRC:-}" ]; then
         NERDZ=$(cd "$NERDZ_SRC" && pwd)
         log "using nerdz.eu from $NERDZ"
         return
     fi
+    [ -n "$NERDZ_REF" ] || NERDZ_REF=$(ref_of nerdz.eu)
     NERDZ="$WORK/nerdz.eu"
     if [ -d "$NERDZ/.git" ]; then
         log "updating nerdz.eu ($NERDZ_REF)"
@@ -91,6 +110,7 @@ tls_cert() {
 }
 
 start_postgres() {
+    [ -n "${NERDZ_API_SRC:-}" ] || [ -n "$API_REF" ] || API_REF=$(ref_of nerdz-api)
     log "starting postgres on :$PG_PORT"
     docker run -d --name "$NAME-pg" --network host \
         -e POSTGRES_PASSWORD=postgres \
