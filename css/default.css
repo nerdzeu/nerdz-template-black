@@ -588,11 +588,17 @@ pre {
     color: #AFAFAF;
 }
 
+/* the names are attributes: a title in the svg would be text next to the link of the user (axe) */
 .on-mobile, .on-desktop {
+    display: inline-block;
     width: 13px;
     height: 13px;
     color: #AFAFAF;
     vertical-align: middle;
+}
+
+.on-mobile svg, .on-desktop svg {
+    display: block;
 }
 
 .follow-list-item-home .presence {
