@@ -106,7 +106,11 @@ fi
 
 step "Lighthouse"
 rm -rf .lighthouseci .ci-out/lighthouse
-npx --no-install lhci autorun --config=ci/lighthouserc.cjs
+if ! npx --no-install lhci autorun --config=ci/lighthouserc.cjs; then
+    # which elements: the assertions print only the scores
+    node ci/lh-failures.cjs
+    exit 1
+fi
 php_log_empty
 
 step "all checks passed"
