@@ -110,3 +110,8 @@ Useful settings: `NERDZ_SRC=/path/to/nerdz.eu` tests against a local checkout in
 clone, `NERDZ_REF` picks the branch to clone, `KEEP_STACK=1` leaves the stack running
 (then `ci/stack.sh down`). The stack listens on ports 55432, 58080 and 58443; see the top of
 `ci/stack.sh` to change them.
+
+A change that needs new code of nerdz.eu, or new migrations of nerdz-api, goes in branches with the
+**same name** in each repository: the CI tests them together (`NERDZ_BRANCH` in `ci/stack.sh`), so
+every pull request can pass before any is merged. Merge nerdz-api first, then nerdz.eu (which pins the
+templates' commits), then the templates.
