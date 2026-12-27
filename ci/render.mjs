@@ -202,6 +202,14 @@ const INTERACTIONS = {
                 await page.click("#content .manageproject");
                 await page.waitForSelector("#content #edprojform", { timeout: 8000 });
             }
+            if (tab === "applications") {
+                // the secret can't be shown, only made again
+                await page.click("#content .manage");
+                await page.waitForSelector("#content #newsecret", { timeout: 8000 });
+                page.once("dialog", (d) => d.accept());
+                await page.click("#newsecret");
+                await page.waitForFunction(() => /^[0-9a-f]{64}$/.test(document.querySelector("#newsecret-res code")?.textContent), { timeout: 8000 });
+            }
         }
     }
 };

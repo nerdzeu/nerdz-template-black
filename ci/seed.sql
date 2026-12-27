@@ -67,5 +67,7 @@ INSERT INTO thumbs(hpid,"from","to",vote) VALUES (6,3,1,1),(6,6,1,1),(6,7,1,-1);
 INSERT INTO reactions(hpid,"from",reaction) SELECT 6, 5, id FROM reaction_images WHERE name = 'heart';
 INSERT INTO bookmarks(hpid,"from") VALUES (3,1);
 
+INSERT INTO oauth2_clients(name,description,secret,redirect_uri,user_id,scope) VALUES ('robot','A robot','sha256:not-the-hash-of-anything','https://example.com/cb',1,'base:read');
+
 -- the logged-in test user browses with this template (guests get it as template 0, see stack.sh)
 UPDATE profiles SET template = '1', mobile_template = '1' WHERE counter = 1;
