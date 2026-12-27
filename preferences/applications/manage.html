@@ -39,7 +39,7 @@
         </td>
         <td>
             <br />
-            {if="$public_b"}None: a public client, it must use PKCE{else}<input type="text" id="secret" name="secret" value="{$secret_n}" readonly />{/if}
+            {if="$public_b"}None: a public client, it must use PKCE{else}<div id="newsecret-res" role="status">It was shown when it was made: only its hash is kept.</div><button type="button" id="newsecret">New secret</button>{/if}
         </td>
     </tr>
     <tr>

@@ -59,6 +59,16 @@ $(document).ready(function() {
     $("#create").on('submit',function(e) {
         e.preventDefault();
         N.json.createApplication($(this).serialize(),function(d) {
+            if(d.status == 'ok' && d.message.secret) {
+                var box = $("<div>").append($("<p>").text("Application created. This is its secret: save it now, it can't be shown again."),
+                    $("<p>").append($("<b>").text("Client ID: "), document.createTextNode(d.message.id)),
+                    $("<p>").append($("<b>").text("Secret: "), $("<code>").css("overflow-wrap", "anywhere").text(d.message.secret)),
+                    $("<a href=\"/preferences.php\">").text("Preferences"));
+                // once: sent again it would create another one
+                $("#create input[type=submit]").prop("disabled", true);
+                $("#err").removeClass("error").empty().append(box);
+                return;
+            }
             $("#err").html(d.message);
             if(d.status == 'ok') {
                 setTimeout(function() {

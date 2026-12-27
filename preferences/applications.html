@@ -29,16 +29,3 @@ Applications you created:
 </table>
 </div>
 <br /><br />
-
-<script>
-$(document).ready(function() {
-    $(".manage").on('click',function(e){
-        e.preventDefault();
-        $("#cont").html(N.getLangData().LOADING);
-        N.html.post('/pages/preferences/applications.html.html.php',{id: $(this).data('id')},function(data) {
-            $("#cont").html(data);
-        });
-    });
-});
-
-</script>
