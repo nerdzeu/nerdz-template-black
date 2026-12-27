@@ -511,53 +511,17 @@ $(document).ready(function() {
     });
     plist.on("submit", ".frmcomment", function(e) {
         e.preventDefault();
-        var last, hcid, hpid = $(this).data("hpid"),
-        refto = $(this).closest('div[id^="commentlist"]'), error = $(this).find(".error").eq(0),
-        pattern = 'div[id^="c"]', comments = refto.find(pattern),
-        me = $(this);
-        if (comments.length) {
-            last = comments.length > 1 ? comments.eq(comments.length - 2) : null;
-            hcid = last ? last.data("hcid") : 0;
-        }
+        var me = $(this), refto = me.closest('div[id^="commentlist"]'), error = me.find(".error").eq(0);
         error.html(loading);
         N.json[getParentPostType(me)].addComment({
-            hpid: hpid,
+            hpid: me.data("hpid"),
             message: me.find("textarea").eq(0).val()
         }, function(d) {
             if (d.status == "ok") {
-                if (hcid && last) {
-                    N.html[getParentPostType(me)].getCommentsAfterHcid({
-                        hpid: hpid,
-                        hcid: hcid
-                    }, function(d) {
-                        var form = refto.find("form.frmcomment").eq(0), pushBefore = form.parent(), newComments = $("<div>" + d + "</div>").find(pattern), internalLengthPointer = comments.length, lastComment = comments.last();
-                        if (comments.length > 1) {
-                            comments.eq(comments.length - 1).remove();
-                            internalLengthPointer--;
-                        }
-                        if (lastComment.data("hcid") == newComments.last().data("hcid")) {
-                            lastComment.remove();
-                            internalLengthPointer--;
-                        }
-                        while (internalLengthPointer + newComments.length > ((comments.parent().find(".more_btn").data("morecount") || 0) + 1) * 10) {
-                            comments.first().remove();
-                            comments = refto.find(pattern);
-                            internalLengthPointer--;
-                        }
-                        pushBefore.before(d);
-                        form.find("textarea").val("");
-                        error.html("");
-                    });
-                } else {
-                    N.html[getParentPostType(me)].getComments({
-                        hpid: hpid,
-                        start: 0,
-                        num: 10
-                    }, function(d) {
-                        refto.html(d);
-                        error.html("");
-                    });
-                }
+                me.find("textarea").val("");
+                N.feed.comments(refto, function() {
+                    error.html("");
+                });
             } else {
                 error.html(d.message);
             }
@@ -808,16 +772,21 @@ $(document).ready(function() {
         moreBtn.data("inprogress", "1").text(loading + "...");
         N.html[getParentPostType(moreBtn)].getComments({
             hpid: hpid,
-            start: intCounter + 1,
+            // by what is on the page: the new comments are added to it live (N.feed)
+            start: Math.floor(commentList.children("div[data-hcid]").length / 10),
             num: 10
         }, function(r) {
             moreBtn.data("inprogress", "0").data("morecount", ++intCounter).text(moreBtn.data("localization"));
-            var _ref = $("<div>" + r + "</div>");
-            moreBtn.parent().after(r);
+            var older = $($.parseHTML(r, document, true)), total = parseInt(older.filter(".commentcount").text(), 10);
+            older = older.filter("div[data-hcid]");
+            var received = older.length;
+            moreBtn.parent().after(older.filter(function() {
+                return !commentList.children('div[data-hcid="' + $(this).data("hcid") + '"]').length;
+            }));
             if (intCounter == 1) {
                 moreBtn.parent().find(".scroll_bottom_hidden").show();
             }
-            if ($.trim(r) === "" || _ref.find(".nerdz_from").length < 10 || 10 * (intCounter + 1) == _ref.find(".commentcount:eq(0)").html()) {
+            if (received < 10 || commentList.children("div[data-hcid]").length >= total) {
                 var btnDb = moreBtn.hide().parent();
                 btnDb.find(".scroll_bottom_separator").hide();
                 btnDb.find(".all_comments_hidden").hide();

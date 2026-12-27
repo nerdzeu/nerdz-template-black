@@ -145,6 +145,15 @@
     width: 20px;
 }
 
+/* the new posts (N.feed): it takes no room, showing it must not move the posts being read */
+.feed-new {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    height: 0;
+    text-align: center;
+}
+
 #postlist {
     margin-bottom: 4%;
     overflow: hidden;
