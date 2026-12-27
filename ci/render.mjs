@@ -84,9 +84,70 @@ async function login(page) {
     }
 }
 
+// The new posts and comments (N.feed): what is taken away from the page is new for it. The stream
+// is not in the stack: its events are made up.
+async function liveFeed(page) {
+    const ids = () => page.$$eval("#postlist > div[data-hpid]", (l) => l.map((p) => p.id));
+    const take = (n) => page.evaluate((n) => [...document.querySelectorAll("#postlist > div[data-hpid]")].slice(0, n).forEach((p) => p.remove()), n);
+    const event = (e) => page.evaluate((e) => window.N.feed.event(e), e);
+    const same = async (before, what) => {
+        const now = await ids();
+        if (now.join() !== before.join()) {
+            throw new Error(`${what}: posts ${now}, expected ${before}`);
+        }
+    };
+    await page.waitForSelector("#postlist > div[data-hpid]", { timeout: 8000 });
+    const before = await ids();
+
+    // at the top of the page they are shown at once
+    await take(2);
+    await event({ what: "post", kind: "user", hpid: 1 });
+    await page.waitForFunction((n) => document.querySelectorAll("#postlist > div[data-hpid]").length === n, { timeout: 8000 }, before.length);
+    await same(before, "at the top");
+
+    // further down a button says it
+    await take(1);
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await event({ what: "post", kind: "user", hpid: 1 });
+    await page.waitForSelector(".feed-new button", { visible: true, timeout: 8000 });
+    await same(before.slice(1), "further down");
+    await page.screenshot({ path: path.join(OUT, "shots", "new-posts.png") });
+    await page.click(".feed-new button");
+    await page.waitForFunction(() => window.scrollY === 0 && !document.querySelector(".feed-new"), { timeout: 5000 });
+    await same(before, "after the button");
+}
+
+// the same for the comments of a post, while the user writes one
+async function liveComments(page) {
+    const ids = () => page.$$eval("#postlist .singlecomment", (l) => l.map((c) => c.dataset.hcid));
+    const before = await ids();
+    await page.type("#postlist .frmcomment textarea", "half a comment");
+    const [post] = await page.$$eval("#postlist div[data-hpid][data-type]", (l) => l.map((p) => ({ kind: p.dataset.type === "project" ? "project" : "user", hpid: Number(p.dataset.hpid) })));
+    await page.evaluate((e) => {
+        [...document.querySelectorAll("#postlist .singlecomment")].pop().remove();
+        // another post: nothing to do
+        window.N.feed.event({ what: "comment", kind: e.kind, hpid: e.hpid + 1000, hcid: 1 });
+        window.N.feed.event({ what: "comment", kind: e.kind, hpid: e.hpid, hcid: 1 });
+    }, post);
+    await page.waitForFunction((n) => document.querySelectorAll("#postlist .singlecomment").length === n, { timeout: 8000 }, before.length);
+    // twice changes nothing
+    await page.evaluate((e) => window.N.feed.event({ what: "comment", kind: e.kind, hpid: e.hpid, hcid: 1 }), post);
+    await page.waitForNetworkIdle({ idleTime: 600, timeout: 8000 });
+    const now = await ids();
+    if (now.join() !== before.join()) {
+        throw new Error(`live comments: ${now}, expected ${before}`);
+    }
+    const state = await page.evaluate(() => [document.querySelector("#postlist .frmcomment textarea").value, document.activeElement.name]);
+    if (state.join() !== "half a comment,message") {
+        throw new Error(`live comments: the comment being written became ${state}`);
+    }
+    await page.$eval("#postlist .frmcomment textarea", (t) => { t.value = ""; });
+}
+
 // Interactions: each returns an error string, or nothing when it works.
 const INTERACTIONS = {
     "user /home.php 1440": async (page) => {
+        await liveFeed(page);
         await page.click("#postlist .showcomments");
         await page.waitForSelector("#postlist .frmcomment, #postlist .singlecomment", { timeout: 8000 });
         // the cookie notice covers the footer, where the notification counter is, until dismissed
@@ -106,6 +167,7 @@ const INTERACTIONS = {
     },
     "user /tester.2 1440": async (page) => {
         await page.waitForSelector("#postlist .singlecomment", { timeout: 8000 });
+        await liveComments(page);
         await page.waitForSelector("#postlist .singlecomment img.reaction-inline[alt=':heart:']", { timeout: 3000 });
         // who voted
         await page.click("#postlist .thumbs-counter");

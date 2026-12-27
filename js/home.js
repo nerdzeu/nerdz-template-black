@@ -64,31 +64,35 @@ $(document).ready(function() {
         });
         window.fixHeights();
     };
-    var handleRefresh = function() {
+    // shows the first page of posts, that first(function(html) {}) loads; the new ones are added live
+    var show = function(mode, first) {
         load = false;
+        N.feed.home(null);
+        first(function(data) {
+            plist.html(data);
+            plist.data("mode", mode);
+            hideHidden();
+            load = true;
+            N.feed.home(first, hideHidden);
+        });
+    };
+    var handleRefresh = function() {
+        var postsLang = lang;
+        $("#fast_nerdz").show();
         if (lang == "usersifollow") {
             $("#stdfrm select[name=lang]").val(myLang);
-            $("#fast_nerdz").show();
-            N.html.profile.getFollowedHomePostList(0, function(data) {
-                plist.html(data);
-                plist.data("mode", "followed");
-                hideHidden();
-                load = true;
+            show("followed", function(done) {
+                N.html.profile.getFollowedHomePostList(0, done);
             });
         } else {
-            $("#fast_nerdz").show();
             if (lang !== null && lang != "*") {
                 $("#stdfrm select[name=lang]").val(lang);
                 $("#stdfrm ul.subnav").show();
             } else {
                 $("#stdfrm select[name=lang]").val(myLang);
             }
-            load = false;
-            N.html.profile.getByLangHomePostList(0, lang, function(data) {
-                plist.html(data);
-                plist.data("mode", "language");
-                hideHidden();
-                load = true;
+            show("language", function(done) {
+                N.html.profile.getByLangHomePostList(0, postsLang, done);
             });
         }
     };
@@ -125,24 +129,16 @@ $(document).ready(function() {
         $(".selectlang").css("color", "");
         localStorage.removeItem("autolang");
         localStorage.removeItem("autoorder");
-        load = false;
-        N.html.home.getFollowedPostList(0, function(data) {
-            plist.html(data);
-            plist.data("mode", "std");
-            hideHidden();
-            load = true;
+        show("std", function(done) {
+            N.html.home.getFollowedPostList(0, done);
         });
     });
     $("#projectPostList").on("click", function() {
         plist.html("<h1>" + loading + "...</h1>");
         $("#fast_nerdz").hide();
         $(".projlang").css("color", "");
-        load = false;
-        N.html.home.getFollowedPostList(0, function(data) {
-            plist.html(data);
-            plist.data("mode", "std");
-            hideHidden();
-            load = true;
+        show("std", function(done) {
+            N.html.home.getFollowedPostList(0, done);
         });
     });
     $(".selectlang").on("click", function() {
@@ -160,20 +156,14 @@ $(document).ready(function() {
         lang = $(this).data("lang");
         $(".projlang").css("color", "");
         $(this).css("color", "#2370B6");
-        load = false;
+        var postsLang = lang;
         if (!lang) {
-            N.html.project.getFollowedHomePostList(0, function(data) {
-                plist.html(data);
-                plist.data("mode", "followed");
-                hideHidden();
-                load = true;
+            show("followed", function(done) {
+                N.html.project.getFollowedHomePostList(0, done);
             });
         } else {
-            N.html.project.getByLangHomePostList(0, lang, function(data) {
-                plist.html(data);
-                plist.data("mode", "language");
-                hideHidden();
-                load = true;
+            show("language", function(done) {
+                N.html.project.getByLangHomePostList(0, postsLang, done);
             });
         }
     });
