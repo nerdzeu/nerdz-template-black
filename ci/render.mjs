@@ -188,9 +188,42 @@ async function liveComments(page) {
     await page.$eval("#postlist .frmcomment textarea", (t) => { t.value = ""; });
 }
 
+// The pictures of the followed users load when they are on screen: who goes online moves to the top
+// of the list, without a scroll, and gets theirs too
+async function presencePictures(page) {
+    // the last one is far below
+    const style = await page.evaluateOnNewDocument(() => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(".presence-list > li:last-child { margin-top: 6000px !important; }");
+        document.adoptedStyleSheets = [sheet];
+    });
+    // a picture the browser has is shown at once, on screen or not
+    await page.setCacheEnabled(false);
+    await page.reload({ waitUntil: "networkidle0", timeout: 30000 });
+    const loaded = (id) => page.$eval(`.presence-list > li[data-id="${id}"] img`, (img) => img.complete && img.naturalWidth > 0);
+    const last = await page.$eval(".presence-list > li:last-child", (li) => Number(li.dataset.id));
+    if (await loaded(last)) {
+        throw new Error("the picture of a followed user far below is loaded at once");
+    }
+    await page.evaluate((id) => window.N.presence.update([{ id, devices: ["mobile"] }]), last);
+    if (await page.$eval(".presence-list > li", (li) => Number(li.dataset.id)) !== last) {
+        throw new Error("who goes online is not the first of the list");
+    }
+    for (let i = 0; i < 30 && !await loaded(last); i++) {
+        await new Promise((r) => setTimeout(r, 100));
+    }
+    await page.setCacheEnabled(true);
+    await page.removeScriptToEvaluateOnNewDocument(style.identifier);
+    if (!await loaded(last)) {
+        throw new Error("who goes online has no picture");
+    }
+    await page.reload({ waitUntil: "networkidle0", timeout: 30000 });
+}
+
 // Interactions: each returns an error string, or nothing when it works.
 const INTERACTIONS = {
     "user /home.php 1440": async (page) => {
+        await presencePictures(page);
         await liveFeed(page);
         await page.click("#postlist .showcomments");
         await page.waitForSelector("#postlist .frmcomment, #postlist .singlecomment", { timeout: 8000 });

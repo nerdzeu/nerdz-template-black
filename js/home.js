@@ -214,9 +214,6 @@ $(document).ready(function() {
         }
     };
 
-    // Lazy load avatars
-    $("#rightmenu img.gravatar-home").unveil(200, null, "#rightmenu");
-
     $(window).scroll(function() {
         if ($(this).scrollTop() + 200 >= $(document).height() - $(this).height()) {
             var num = 10;
