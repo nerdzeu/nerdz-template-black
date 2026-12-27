@@ -124,7 +124,7 @@ start_postgres() {
         sleep 1
     done
     log "loading schema (nerdzeu/docker@$DOCKER_REF), migrations (${NERDZ_API_SRC:-nerdzeu/nerdz-api@$API_REF}) and seed"
-    curl -fsSL "https://raw.githubusercontent.com/nerdzeu/docker/$DOCKER_REF/postgres/init/create/schema.pgsql" -o "$WORK/schema.pgsql"
+    curl -fsSL --retry 5 --retry-connrefused "https://raw.githubusercontent.com/nerdzeu/docker/$DOCKER_REF/postgres/init/create/schema.pgsql" -o "$WORK/schema.pgsql"
     # same layout as production: the schema is owned by postgres, the site connects as nerdz
     local psql=(docker exec -i "$NAME-pg" psql -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -p "$PG_PORT")
     "${psql[@]}" -U postgres -c "CREATE ROLE nerdz LOGIN PASSWORD 'nerdz'" -c "CREATE DATABASE nerdz OWNER nerdz" >/dev/null
