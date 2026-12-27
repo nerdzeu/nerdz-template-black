@@ -194,7 +194,7 @@ async function presencePictures(page) {
     // the last one is far below
     const style = await page.evaluateOnNewDocument(() => {
         const sheet = new CSSStyleSheet();
-        sheet.replaceSync(".presence-list > li:last-child { margin-top: 6000px; }");
+        sheet.replaceSync(".presence-list > li:last-child { margin-top: 6000px !important; }");
         document.adoptedStyleSheets = [sheet];
     });
     // a picture the browser has is shown at once, on screen or not
