@@ -108,6 +108,14 @@ $(document).ready(function() {
                 }, 1500);
             }
         });
+    }).on("click", ".manage", function(e) {
+        e.preventDefault();
+        $("#cont").html(loading);
+        N.html.post("/pages/preferences/applications.html.html.php", {
+            id: $(this).data("id")
+        }, function(data) {
+            $("#cont").html(data);
+        });
     }).on("click", "#newsecret", function() {
         if (!confirm("Make a new secret? The one the application uses now stops working at once.")) {
             return;
