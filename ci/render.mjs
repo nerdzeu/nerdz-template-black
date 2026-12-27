@@ -220,6 +220,43 @@ async function presencePictures(page) {
     await page.reload({ waitUntil: "networkidle0", timeout: 30000 });
 }
 
+// A bug opens the form of a new issue on GitHub, filled in with the post, in a tab of its own; the
+// tab is made up, GitHub is not asked
+async function openIssue(page) {
+    const text = "The **search** & the #tags don't work";
+    await page.evaluate(() => {
+        window.open = () => (window.issueTab = { opener: window, location: {}, close() { this.closed = true; } });
+    });
+    const send = async () => {
+        await page.click("#stdfrm input[type=submit]");
+        await page.waitForFunction(() => window.issueTab.closed || window.issueTab.location.href, { timeout: 8000 });
+        return page.evaluate(() => [window.issueTab.closed, window.issueTab.opener === null, window.issueTab.location.href]);
+    };
+    await page.click("#sendissue");
+    // a post the site refuses (made up: the site logs the real ones) leaves no tab
+    await page.evaluate(() => {
+        const project = window.N.json.project;
+        const newPost = project.newPost;
+        project.newPost = (post, done) => {
+            project.newPost = newPost;
+            done({ status: "error", message: "refused" });
+        };
+    });
+    const [closed] = await send();
+    if (!closed) {
+        throw new Error("a refused post leaves the tab open");
+    }
+    await page.type("#frmtxt", text);
+    const [, alone, href] = await send();
+    const url = new URL(href);
+    const post = new RegExp(`^${BASE.replaceAll(".", "\\.")}/issue:\\d+$`);
+    const [link, ...body] = url.searchParams.get("body").split("\n\n");
+    if (!alone || url.origin + url.pathname !== "https://github.com/nerdzeu/nerdz.eu/issues/new" ||
+        url.searchParams.get("title") !== text.replaceAll("*", "") || body.join("\n\n") !== text || !post.test(link)) {
+        throw new Error(`the issue: ${href}`);
+    }
+}
+
 // Interactions: each returns an error string, or nothing when it works.
 const INTERACTIONS = {
     "user /home.php 1440": async (page) => {
@@ -261,6 +298,7 @@ const INTERACTIONS = {
     },
     "user /tester. 1440": (page) => liveBoard(page, { kind: "user", board: 1 }),
     "user /compilers: 1440": (page) => liveBoard(page, { kind: "project", board: 1 }),
+    "user /issue: 1440": openIssue,
     "user /pm.php 1440": async (page) => {
         await page.click("#inbox");
         await page.waitForSelector("#getto", { timeout: 8000 });

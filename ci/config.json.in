@@ -17,7 +17,6 @@
   "SITE_HOST": "www.local.nerdz.eu",
   "STATIC_HOST": "static.local.nerdz.eu",
   "MOBILE_HOST": "mobile.local.nerdz.eu",
-  "ISSUE_GIT_KEY": "",
   "CAMO_KEY": "ci-not-a-secret",
   "MEDIA_HOST": "media.local.nerdz.eu",
   "MEDIA_URL": "https://i.nerdz.eu",
