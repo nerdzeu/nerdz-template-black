@@ -114,11 +114,17 @@
 
             $("#showpostlist").on('click',function() {
                 plist.html(loading);
+                var first = function(done) {
+                    N.html.project.getPostList(num, plist.data('id'), done);
+                };
                 load = false;
-                N.html.project.getPostList(num, $("#postlist").data('id'),function(data) {
+                N.feed.home(null);
+                first(function(data) {
                     plist.html(data);
                     load = true;
                     window.fixHeights();
+                    // the new ones are added live
+                    N.feed.home(first, window.fixHeights);
                 });
             });
             

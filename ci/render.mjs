@@ -117,6 +117,39 @@ async function liveFeed(page) {
     await same(before, "after the button");
 }
 
+// A post that is edited gets its text again, and one that is deleted goes away; a board shows only
+// its own new posts
+async function liveBoard(page, board) {
+    const ids = () => page.$$eval("#postlist > div[data-hpid]", (l) => l.map((p) => p.id));
+    const event = (e) => page.evaluate((e) => window.N.feed.event(e), e);
+    await page.waitForSelector("#postlist > div[data-hpid]", { timeout: 8000 });
+    await page.waitForNetworkIdle({ idleTime: 300, timeout: 8000 });
+    const before = await ids();
+    const [first, text] = await page.$eval("#postlist > div[data-hpid]", (p) => {
+        const text = p.querySelector(".nerdz_message, .news").textContent.trim();
+        p.querySelector(".nerdz_message, .news").textContent = "the old text";
+        return [Number(p.dataset.hpid), text];
+    });
+    await event({ what: "post_edit", ...board, hpid: first });
+    await page.waitForFunction((t) => document.querySelector("#postlist .nerdz_message, #postlist .news").textContent.trim().slice(0, 20) === t, { timeout: 8000 }, text.slice(0, 20));
+    if ((await ids()).join() !== before.join()) {
+        throw new Error(`edited: posts ${await ids()}, expected ${before}`);
+    }
+    // deleted: the page is not asked for it, so it comes back with the next new post
+    await event({ what: "post_delete", ...board, hpid: first });
+    await page.waitForFunction((id) => !document.getElementById(id), { timeout: 3000 }, before[0]);
+    await event({ what: "post", kind: board.kind, board: board.board + 1, hpid: 1 });
+    await page.waitForNetworkIdle({ idleTime: 600, timeout: 8000 });
+    if ((await ids()).join() !== before.slice(1).join()) {
+        throw new Error("a post of another board was looked for");
+    }
+    await event({ what: "post", ...board, hpid: first });
+    await page.waitForFunction((n) => document.querySelectorAll("#postlist > div[data-hpid]").length === n, { timeout: 8000 }, before.length);
+    if ((await ids()).join() !== before.join()) {
+        throw new Error(`new on the board: posts ${await ids()}, expected ${before}`);
+    }
+}
+
 // the same for the comments of a post, while the user writes one
 async function liveComments(page) {
     const ids = () => page.$$eval("#postlist .singlecomment", (l) => l.map((c) => c.dataset.hcid));
@@ -137,6 +170,17 @@ async function liveComments(page) {
     if (now.join() !== before.join()) {
         throw new Error(`live comments: ${now}, expected ${before}`);
     }
+    // an older one that changed is asked for alone
+    await page.evaluate((e) => {
+        const old = document.querySelector("#postlist .singlecomment");
+        old.querySelector(".nerdz_comments").textContent = "the old text";
+        window.N.feed.event({ what: "comment", kind: e.kind, hpid: e.hpid, hcid: Number(old.dataset.hcid) });
+    }, post);
+    await page.waitForFunction(() => !/the old text/.test(document.querySelector("#postlist .singlecomment").textContent), { timeout: 8000 });
+    // deleted: it goes away
+    await page.evaluate((e) => window.N.feed.event({ what: "comment_delete", kind: e.kind, hpid: e.hpid, hcid: e.hcid }), { ...post, hcid: Number(before[0]) });
+    await page.waitForFunction((id) => !document.querySelector(`#postlist .singlecomment[data-hcid="${id}"]`), { timeout: 3000 }, before[0]);
+    await page.waitForNetworkIdle({ idleTime: 600, timeout: 8000 });
     const state = await page.evaluate(() => [document.querySelector("#postlist .frmcomment textarea").value, document.activeElement.name]);
     if (state.join() !== "half a comment,message") {
         throw new Error(`live comments: the comment being written became ${state}`);
@@ -182,6 +226,8 @@ const INTERACTIONS = {
         await page.keyboard.press("Enter");
         await page.waitForFunction(() => /^wow :heart:\s*$/.test(document.querySelector("#postlist textarea").value), { timeout: 3000 });
     },
+    "user /tester. 1440": (page) => liveBoard(page, { kind: "user", board: 1 }),
+    "user /compilers: 1440": (page) => liveBoard(page, { kind: "project", board: 1 }),
     "user /pm.php 1440": async (page) => {
         await page.click("#inbox");
         await page.waitForSelector("#getto", { timeout: 8000 });
