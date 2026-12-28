@@ -67,6 +67,17 @@ $(document).ready(function() {
         });
     });
     var newpm = false;
+    // /pm.php?with=username, where the notifications lead: the conversation to open
+    var withUser = new URLSearchParams(window.location.search).get("with");
+    // the link of the inbox to the conversation with a user. A push notification has the name as the
+    // database stores it, escaped for HTML
+    var conversationWith = function(name) {
+        var decoded = new DOMParser().parseFromString(name, "text/html").documentElement.textContent;
+        return c.find(".getconv").filter(function() {
+            var text = $.trim($(this).text());
+            return text === name || text === decoded;
+        }).first();
+    };
     $("#form").click(function() {
         c.html(loadtxt);
         N.html.pm.getForm(function(data) {
@@ -77,6 +88,11 @@ $(document).ready(function() {
         c.html(loadtxt);
         N.html.pm.getInbox(function(data) {
             c.html(data);
+            if (withUser) {
+                conversationWith(withUser).click();
+                // once: another click on the inbox shows the list
+                withUser = null;
+            }
             if (newpm) {
                 setTimeout(function() {
                     c.find(".getconv:first").click();
@@ -188,6 +204,9 @@ $(document).ready(function() {
         if (window.location.hash == "#new") {
             window.location.hash = "";
             newpm = true;
+            withUser = null;
+            $("#inbox").click();
+        } else if (withUser) {
             $("#inbox").click();
         }
     }, 500);
