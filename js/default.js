@@ -119,7 +119,7 @@ $(document).ready(function() {
         }
         $(this).html(isNaN(nold) ? old : "0");
     });
-    var wrongPages = [ "/formatting.php", "/terms.php", "/faq.php", "/stats.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
+    var wrongPages = [ "/formatting.php", "/terms.php", "/faq.php", "/stats.php", "/applications.php", "/rank.php", "/preferences.php", "/information.php", "/preview.php" ];
     if ($.inArray(location.pathname, wrongPages) != -1) {
         $("#footersearch").hide();
     }

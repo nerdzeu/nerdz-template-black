@@ -1000,3 +1000,19 @@ button.nerdz_thumbsNumNeg { color: #F30; }
 .votes-dialog li a { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
 .votes-dialog .up { color: #86DC33; }
 .votes-dialog .down { color: #F30; }
+
+/* the public list of the applications */
+.apps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.apps-list li {
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.apps-list .apps-descr {
+    margin: 4px 0;
+}
