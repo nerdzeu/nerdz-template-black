@@ -304,6 +304,14 @@ const INTERACTIONS = {
         await page.waitForSelector("#getto", { timeout: 8000 });
         await page.click("#getto .getconv");
         await page.waitForSelector("#conversation div[id^=pm]", { timeout: 8000 });
+        // a notification opens the conversation with its user, not the first of the list
+        const user = await page.$$eval("#getto .getconv", (links) => links.at(-1).textContent.trim());
+        await page.goto(new URL("/pm.php?with=" + encodeURIComponent(user), page.url()).href);
+        await page.waitForSelector("#conversation div[id^=pm]", { timeout: 8000 });
+        const to = await page.$eval("#conversation #to", (e) => e.value);
+        if (to !== user) {
+            throw new Error(`/pm.php?with=${user} opened the conversation with ${to}`);
+        }
         await page.click("#form");
         await page.waitForSelector("#content #convfrm textarea", { timeout: 8000 });
     },
