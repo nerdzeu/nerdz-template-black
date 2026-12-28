@@ -1016,3 +1016,16 @@ button.nerdz_thumbsNumNeg { color: #F30; }
 .apps-list .apps-descr {
     margin: 4px 0;
 }
+
+/* the official applications: in the list, and where they are authorized */
+.official {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid #86DC33;
+    border-radius: 3px;
+    color: #86DC33;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.4;
+    vertical-align: middle;
+}

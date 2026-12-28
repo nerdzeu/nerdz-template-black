@@ -7,7 +7,7 @@
         <ul class="apps-list">
         {loop="applications_a"}
             <li>
-                <b>{$value.name_n}</b> - <a href="/{$value.owner4link_n}">{$value.owner_n}</a>
+                <b>{$value.name_n}</b>{if="$value.official_b"} <span class="official">{$apps_official}</span>{/if} - <a href="/{$value.owner4link_n}">{$value.owner_n}</a>
                 <div class="apps-descr">{$value.description_n}</div>
                 <div class="apps-scope">{$apps_permissions}: {$value.scope_n}</div>
             </li>
