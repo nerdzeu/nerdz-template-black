@@ -362,6 +362,29 @@ const INTERACTIONS = {
                 if (badges !== "1/2,0/1,1/1") {
                     throw new Error(`official applications in the list, of robot, of NERDZ: ${badges}`);
                 }
+                // deleted once its owner writes its name; an official one can't be
+                const manage = async (id) => {
+                    await page.click("#prefbar #applications");
+                    await page.waitForSelector(`#content .manage[data-id="${id}"]`, { timeout: 8000 });
+                    await page.click(`#content .manage[data-id="${id}"]`);
+                    await page.waitForSelector("#content #edappform", { timeout: 8000 });
+                };
+                await manage(3);
+                const refused = await page.evaluate(async () => {
+                    const body = new URLSearchParams({ id: "3", tok: document.querySelector("#edappform input[name=tok]").value, confirm: "NERDZ" });
+                    return (await (await fetch("/pages/preferences/applications.html.html.json.php?action=delete", { method: "POST", body })).json()).status;
+                });
+                if (refused !== "error" || (await page.$("#delappform"))) {
+                    throw new Error("an official application can be deleted");
+                }
+                await manage(1);
+                await page.type("#delappform input[name=confirm]", "Robot");
+                await page.click("#delappform [type=submit]");
+                await page.waitForFunction(() => document.querySelector("#res2").textContent.includes(": "), { timeout: 8000 });
+                await page.screenshot({ path: path.join(OUT, "shots", "user-application-delete.png"), fullPage: true });
+                await page.$eval("#delappform input[name=confirm]", (i) => { i.value = "robot"; });
+                await page.click("#delappform [type=submit]");
+                await page.waitForFunction(() => document.querySelector("#content .manage[data-id='3']") && !document.querySelector("#content .manage[data-id='1']"), { timeout: 8000 });
             }
         }
     }

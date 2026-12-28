@@ -129,6 +129,19 @@ $(document).ready(function() {
             }
             res.text("Save it now, it can't be shown again: ").append($("<code>").css("overflow-wrap", "anywhere").text(d.message.secret));
         });
+    }).on("submit", "#delappform", function(e) {
+        e.preventDefault();
+        var r = $("#res2");
+        r.html(loading);
+        N.json.post("/pages/preferences/applications.html.html.json.php?action=delete", $(this).serialize(), function(data) {
+            r.html(data.message);
+            if (data.status == "ok") {
+                // back to the list, without it
+                setTimeout(function() {
+                    $("#prefbar #applications").trigger("click");
+                }, 1000);
+            }
+        });
     }).on("submit", "#edappform", function(e) {
         e.preventDefault();
         var r = $("#res");
