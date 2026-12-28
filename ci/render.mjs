@@ -344,9 +344,23 @@ const INTERACTIONS = {
                         const html = await (await fetch("/applications.php")).text();
                         return [...new DOMParser().parseFromString(html, "text/html").querySelectorAll(".apps-list li b")].map((b) => b.textContent);
                     });
-                    if (names.join() !== (listed ? "bridge,robot" : "bridge")) {
+                    if (names.join() !== (listed ? "NERDZ,bridge,robot" : "NERDZ,bridge")) {
                         throw new Error(`listed ${listed}, the public list has: ${names}`);
                     }
+                }
+                // the badge: only of the official ones, in the list and where they are authorized
+                const badges = await page.evaluate(async () => {
+                    const authorize = "/oauth2/authorize.php?response_type=code&scope=profile:read&redirect_uri=https%3A%2F%2Fexample.com%2F";
+                    const names = [];
+                    for (const url of ["/applications.php", `${authorize}cb&client_id=1`, `${authorize}cb3&client_id=3`]) {
+                        const doc = new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
+                        const apps = [...doc.querySelectorAll(".apps-list li, #main h1")];
+                        names.push(apps.filter((a) => a.querySelector(".official")?.textContent.trim()).length + "/" + apps.length);
+                    }
+                    return names.join();
+                });
+                if (badges !== "1/2,0/1,1/1") {
+                    throw new Error(`official applications in the list, of robot, of NERDZ: ${badges}`);
                 }
             }
         }
