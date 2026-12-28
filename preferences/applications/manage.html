@@ -81,4 +81,16 @@
     </table>
     <input type="hidden" name="tok" value="{$tok_n}" />
 </form>
+{if="$deletable_b"}
+<br />
+<hr />
+<form id="delappform">
+    <input type="hidden" name="tok" value="{$tok_n}" />
+    <input type="hidden" name="id" value="{$id_n}" />
+    <p id="app-delete-descr">{$apps_delete_descr}</p>
+    <label>{$name}: <input type="text" name="confirm" autocomplete="off" aria-describedby="app-delete-descr" required /></label>
+    <input type="submit" value="{$delete}" />
+</form>
+<div id="res2" role="status"></div>
+{/if}
 <br /><br />
