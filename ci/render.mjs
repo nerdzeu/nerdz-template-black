@@ -334,6 +334,20 @@ const INTERACTIONS = {
                 page.once("dialog", (d) => d.accept());
                 await page.click("#newsecret");
                 await page.waitForFunction(() => /^[0-9a-f]{64}$/.test(document.querySelector("#newsecret-res code")?.textContent), { timeout: 8000 });
+                // in the public list only while its owner wants it
+                for (const listed of [true, false]) {
+                    await page.click("#edappform input[name=listed]");
+                    await page.click("#edappform [type=submit]");
+                    await page.waitForFunction(() => document.querySelector("#edappform #res").textContent === "OK", { timeout: 8000 });
+                    const names = await page.evaluate(async () => {
+                        document.querySelector("#edappform #res").textContent = "";
+                        const html = await (await fetch("/applications.php")).text();
+                        return [...new DOMParser().parseFromString(html, "text/html").querySelectorAll(".apps-list li b")].map((b) => b.textContent);
+                    });
+                    if (names.join() !== (listed ? "bridge,robot" : "bridge")) {
+                        throw new Error(`listed ${listed}, the public list has: ${names}`);
+                    }
+                }
             }
         }
     }

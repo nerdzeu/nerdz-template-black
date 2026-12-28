@@ -70,6 +70,8 @@ INSERT INTO reactions(hpid,"from",reaction) SELECT 6, 5, id FROM reaction_images
 INSERT INTO bookmarks(hpid,"from") VALUES (3,1);
 
 INSERT INTO oauth2_clients(name,description,secret,redirect_uri,user_id,scope) VALUES ('robot','A robot','sha256:not-the-hash-of-anything','https://example.com/cb',1,'base:read');
+-- the public list has only the applications whose owners want it (the migration 026 of nerdz-api)
+INSERT INTO oauth2_clients(name,description,secret,redirect_uri,user_id,scope,listed) VALUES ('bridge',E'Comments from elsewhere.\nhttps://example.com/bridge?a=1&amp;b=2.','','https://example.com/cb2',2,'messages:read messages:write profile:read projects:read media:read media:write',TRUE);
 
 -- the logged-in test user browses with this template (guests get it as template 0, see stack.sh)
 UPDATE profiles SET template = '1', mobile_template = '1' WHERE counter = 1;

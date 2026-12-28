@@ -54,6 +54,7 @@ const PAGES = {
         "/faq.php",
         "/terms.php",
         "/stats.php",
+        "/applications.php",
         "/rank.php",
         "/formatting.php",
         "/tester.",
@@ -85,6 +86,7 @@ const PAGES = {
         "/userslist.php?show=online&sort=active",
         "/projectslist.php",
         "/stats.php",
+        "/applications.php",
         "/rank.php",
         // the last: its check writes a post
         "/issue:"

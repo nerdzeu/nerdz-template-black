@@ -1,0 +1,20 @@
+<div id="main">
+    <div id="left_col">&nbsp;</div>
+    <main id="center_col">
+        <div class="title">{$apps_list}</div>
+        <p>{$apps_list_descr}</p>
+        {if="empty($applications_a)"}<p>{$apps_list_empty}</p>{else}
+        <ul class="apps-list">
+        {loop="applications_a"}
+            <li>
+                <b>{$value.name_n}</b> - <a href="/{$value.owner4link_n}">{$value.owner_n}</a>
+                <div class="apps-descr">{$value.description_n}</div>
+                <div class="apps-scope">{$apps_permissions}: {$value.scope_n}</div>
+            </li>
+        {/loop}
+        </ul>
+        {/if}
+        <p><a href="https://api.nerdz.eu/docs">API</a></p>
+        <br /><br />
+    </main>
+</div>
