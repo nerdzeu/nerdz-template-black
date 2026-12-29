@@ -162,6 +162,18 @@
         <br />
     {/if}
 
+    {if="!empty($hashtags_a)"}
+        <div class="title">{$hashtags}</div>
+        <div class="box">
+            <ul>
+            {loop="hashtags_a"}
+                <li><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
+            {/loop}
+            </ul>
+        </div>
+        <br />
+    {/if}
+
     {if="!empty($ownerof_a)"}
         <div class="title">{$owner_of}</div>
         <div class="box">
