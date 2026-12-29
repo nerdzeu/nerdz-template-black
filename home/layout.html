@@ -78,15 +78,17 @@
                 </div>
             </div>
         </div>
-        <div class="title">{$newest_trends}</div>
+        {if="!empty($trending_a)"}
+        <div class="title">{$trending}</div>
         <ol style="padding:0; list-style-type: none">
-        {loop="newest_a"}
+        {loop="trending_a"}
             <li style="line-height:24px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
         {/loop}
         </ol>
-        <div class="title">{$most_popular_trends}</div>
+        {/if}
+        <div class="title">{$newest_trends}</div>
         <ol style="padding:0; list-style-type: none">
-        {loop="popular_a"}
+        {loop="newest_a"}
             <li style="line-height:24px"><a href="/search.php?q={$value.trend4link_n}">{$value.trend_n}</a></li>
         {/loop}
         </ol>
